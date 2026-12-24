@@ -11398,6 +11398,12 @@ abstract class AppLocalizations {
   /// **'Un solo pago · {wallet} + {bank}'**
   String captureGroupedSourceLabel(String wallet, String bank);
 
+  /// Leyenda de la tarjeta agrupada cuando dos notificaciones del mismo emisor describen un solo movimiento (autorización y liquidación).
+  ///
+  /// In es, this message translates to:
+  /// **'Dos avisos del mismo movimiento'**
+  String get captureGroupedSameIssuerLabel;
+
   /// No description provided for @captureIssuerUnknown.
   ///
   /// In es, this message translates to:

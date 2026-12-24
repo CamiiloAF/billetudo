@@ -5554,6 +5554,8 @@
   "@captureDuplicateConsequenceCaption": {},
   "captureGroupedSourceLabel": "Un solo pago · {wallet} + {bank}",
   "@captureGroupedSourceLabel": {"placeholders": {"wallet": {"type": "String"}, "bank": {"type": "String"}}},
+  "captureGroupedSameIssuerLabel": "Dos avisos del mismo movimiento",
+  "@captureGroupedSameIssuerLabel": {"description": "Leyenda de la tarjeta agrupada cuando dos notificaciones del mismo emisor describen un solo movimiento (autorización y liquidación)."},
   "captureIssuerUnknown": "otra app",
   "@captureIssuerUnknown": {},
   "captureSuggestedCategoryLabel": "Sugerida: {category}",

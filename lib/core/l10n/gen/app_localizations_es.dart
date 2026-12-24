@@ -7043,6 +7043,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get captureGroupedSameIssuerLabel => 'Dos avisos del mismo movimiento';
+
+  @override
   String get captureIssuerUnknown => 'otra app';
 
   @override

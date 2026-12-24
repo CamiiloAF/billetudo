@@ -2495,6 +2495,7 @@
   "captureDuplicateNoCategory": "No category",
   "captureDuplicateConsequenceCaption": "If you discard it, you can undo it · Reviewing saves nothing",
   "captureGroupedSourceLabel": "One single payment · {wallet} + {bank}",
+  "captureGroupedSameIssuerLabel": "Two alerts for the same movement",
   "captureIssuerUnknown": "another app",
   "captureSuggestedCategoryLabel": "Suggested: {category}",
 

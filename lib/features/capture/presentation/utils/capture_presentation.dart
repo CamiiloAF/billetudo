@@ -222,8 +222,12 @@ String captureDuplicateExistingLine(
 String captureGroupSourceLabel(
   AppLocalizations l10n,
   CaptureGroupView group,
-) =>
-    l10n.captureGroupedSourceLabel(
-      group.walletIssuerName ?? l10n.captureIssuerUnknown,
-      group.bankIssuerName ?? l10n.captureIssuerUnknown,
-    );
+) {
+  if (group.sameIssuer) {
+    return l10n.captureGroupedSameIssuerLabel;
+  }
+  return l10n.captureGroupedSourceLabel(
+    group.walletIssuerName ?? l10n.captureIssuerUnknown,
+    group.bankIssuerName ?? l10n.captureIssuerUnknown,
+  );
+}

@@ -7023,6 +7023,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get captureGroupedSameIssuerLabel =>
+      'Two alerts for the same movement';
+
+  @override
   String get captureIssuerUnknown => 'another app';
 
   @override

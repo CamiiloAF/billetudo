@@ -172,6 +172,22 @@ class NoticesCubit extends Cubit<NoticesState> {
       if (!captures.any((c) => c.id == other.id)) {
         continue;
       }
+      if (candidate.sameIssuer) {
+        // Authorization + settlement (or a repeated post) from the same
+        // issuer: fold the pair, never hide both. The first one that finds
+        // the relation stays visible; the counterpart is represented by the
+        // group strip and remains untouched in the database.
+        if (groupViews.containsKey(other.id) ||
+            hiddenGroupedIds.contains(other.id)) {
+          continue;
+        }
+        hiddenGroupedIds.add(other.id);
+        groupViews[capture.id] = CaptureGroupView(
+          merchantRaw: capture.merchantRaw,
+          sameIssuer: true,
+        );
+        continue;
+      }
       final myKind = _issuerKinds[capture.sourcePackage];
       final otherKind = _issuerKinds[other.sourcePackage];
       if (myKind == null || otherKind == null || myKind == otherKind) {
@@ -216,9 +232,9 @@ class NoticesCubit extends Cubit<NoticesState> {
   /// Looks up whether [capture] may be repeating something else in the app
   /// (HU-07): a `TransactionDuplicateCandidate` (possible, against something
   /// the user typed by hand) becomes the "posible duplicado" card, and a
-  /// high-confidence `CaptureDuplicateCandidate` from a *different* issuer
-  /// kind (the wallet/bank pairing, never the same-issuer-twice case, which
-  /// this branch does not group) feeds [_recompute]'s fold above.
+  /// high-confidence `CaptureDuplicateCandidate` feeds [_recompute]'s fold:
+  /// both the wallet/bank pairing and repeated notifications from the same
+  /// issuer (authorization + settlement).
   Future<void> _resolveDuplicate(PendingCapture capture) async {
     _duplicatesInFlight.add(capture.id);
     final result = await _findDuplicateCandidates(capture);
@@ -234,7 +250,6 @@ class NoticesCubit extends Cubit<NoticesState> {
             view ??= await _viewFor(candidate);
           case CaptureDuplicateCandidate(
               confidence: DuplicateConfidence.high,
-              sameIssuer: false,
             ):
             group ??= candidate;
           case CaptureDuplicateCandidate():

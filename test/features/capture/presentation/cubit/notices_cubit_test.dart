@@ -361,6 +361,50 @@ void main() {
     expect(item.group!.bankIssuerName, 'Bancolombia');
     await cubit.close();
   });
+
+  test(
+      'groups two same-issuer captures (authorization + settlement) into one '
+      'item instead of two rows (#44)', () async {
+    final first = buildPendingCapture(
+      id: 'first',
+      sourcePackage: 'com.nu.production',
+      amountMinor: 1870000,
+    );
+    final second = buildPendingCapture(
+      id: 'second',
+      sourcePackage: 'com.nu.production',
+      amountMinor: 1870000,
+    );
+    stubCaptures([first, second]);
+    when(() => findDuplicates(any(that: _hasId('first')))).thenAnswer(
+      (_) async => Right<Failure, List<DuplicateCandidate>>([
+        CaptureDuplicateCandidate(
+          second,
+          sameIssuer: true,
+          confidence: DuplicateConfidence.high,
+        ),
+      ]),
+    );
+    when(() => findDuplicates(any(that: _hasId('second')))).thenAnswer(
+      (_) async => Right<Failure, List<DuplicateCandidate>>([
+        CaptureDuplicateCandidate(
+          first,
+          sameIssuer: true,
+          confidence: DuplicateConfidence.high,
+        ),
+      ]),
+    );
+
+    final cubit = build()..start();
+    await pumpEventQueue();
+
+    expect(cubit.state.captures, hasLength(1));
+    final item = cubit.state.captures.single;
+    expect(item.isGrouped, isTrue);
+    expect(item.group!.sameIssuer, isTrue);
+    expect(item.group!.merchantRaw, 'EXITO CALLE 80');
+    await cubit.close();
+  });
 }
 
 /// Matches a `PendingCapture` argument by id, so each stub of

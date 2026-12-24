@@ -70,8 +70,13 @@ class CaptureDuplicateView extends Equatable {
       ];
 }
 
-/// A capture presented grouped with the wallet/bank counterpart it shares one
-/// payment with (HU-07, high-confidence case) — display data only.
+/// A capture presented grouped with a high-confidence counterpart (HU-07) —
+/// display data only.
+///
+/// Two shapes share this view: the wallet/bank pair of one NFC payment, and
+/// repeated notifications from the same issuer (authorization + settlement).
+/// The source strip uses [sameIssuer] to choose its copy; the wallet names
+/// are only meaningful in the first shape.
 ///
 /// **Never fuses the two rows in the model.** Both `PendingCapture`s stay
 /// exactly as they are in the database; this view exists so the Avisos centre
@@ -83,6 +88,7 @@ class CaptureGroupView extends Equatable {
     this.merchantRaw,
     this.walletIssuerName,
     this.bankIssuerName,
+    this.sameIssuer = false,
   });
 
   /// The wallet counterpart's merchant, when it has one — wallets usually
@@ -93,8 +99,13 @@ class CaptureGroupView extends Equatable {
   final String? walletIssuerName;
   final String? bankIssuerName;
 
+  /// True for two notifications from the same package for one movement
+  /// (authorization + settlement): there is no wallet/bank pairing to name.
+  final bool sameIssuer;
+
   @override
-  List<Object?> get props => [merchantRaw, walletIssuerName, bankIssuerName];
+  List<Object?> get props =>
+      [merchantRaw, walletIssuerName, bankIssuerName, sameIssuer];
 }
 
 /// One row of the review inbox: the capture plus everything the card needs to
@@ -138,11 +149,12 @@ class CaptureReviewItem extends Equatable {
   /// transaction — the card then renders as `EqRlj` instead of `skjlg`.
   final CaptureDuplicateView? duplicate;
 
-  /// Set only for a `DuplicateConfidence.high` wallet/bank pairing — the card
-  /// then renders as `RSizy` instead of `skjlg`. Mutually exclusive with
-  /// [duplicate] in practice: a possible-duplicate warning takes priority
-  /// when both somehow resolve, because protecting an already-recorded
-  /// expense matters more than the grouping convenience.
+  /// Set only for a `DuplicateConfidence.high` group — wallet/bank pairing
+  /// or a same-issuer repeated notification; the card then renders as
+  /// `RSizy` instead of `skjlg`. Mutually exclusive with [duplicate] in
+  /// practice: a possible-duplicate warning takes priority when both
+  /// somehow resolve, because protecting an already-recorded expense
+  /// matters more than the grouping convenience.
   final CaptureGroupView? group;
 
   bool get hasDuplicate => duplicate != null;

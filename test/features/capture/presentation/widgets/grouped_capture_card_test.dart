@@ -94,4 +94,30 @@ void main() {
 
     expect(find.text('Movimiento sin descripción'), findsOneWidget);
   });
+
+  testWidgets(
+      'same-issuer group names the duplicate movement instead of wallet+bank '
+      '(#44)', (tester) async {
+    await tester.pumpWidget(
+      appWith(
+        GroupedCaptureCard(
+          item: CaptureReviewItem(
+            capture: buildPendingCapture(
+              merchantRaw: 'EXITO CALLE 80',
+              amountMinor: 1870000,
+            ),
+            group: const CaptureGroupView(
+              merchantRaw: 'EXITO CALLE 80',
+              sameIssuer: true,
+            ),
+          ),
+          onTap: () {},
+        ),
+      ),
+    );
+
+    expect(find.text('Dos avisos del mismo movimiento'), findsOneWidget);
+    expect(find.textContaining('Un solo pago'), findsNothing);
+    expect(find.text('No suma a tu saldo'), findsOneWidget);
+  });
 }
