@@ -165,7 +165,7 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
                   tooltip: l10n.commonSave,
                   onPressed: state.status == TransactionFormStatus.saving
                       ? null
-                      : () => _handleSave(context, state, cubit),
+                      : () => _handleSave(context, cubit),
                 ),
               ),
             ],
@@ -278,9 +278,12 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
   /// everywhere in the running app.
   Future<void> _handleSave(
     BuildContext context,
-    TransactionFormState state,
     TransactionFormCubit cubit,
   ) async {
+    // Settle the keypad expression first: the future-date bridge reads the
+    // amount from this state, and a normal save reads it from the cubit.
+    cubit.amountEqualsPressed();
+    final state = cubit.state;
     final convert = widget.onConvertToScheduledPayment;
     if (!state.isFutureDate || convert == null) {
       await cubit.submit();

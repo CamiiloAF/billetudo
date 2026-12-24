@@ -15,6 +15,7 @@ import 'package:billetudo/features/scheduled_payments/presentation/pages/schedul
 import 'package:billetudo/features/scheduled_payments/presentation/widgets/scheduled_payment_mode_radio_card.dart';
 import 'package:billetudo/features/transactions/presentation/cubit/category_quick_picker_cubit.dart';
 import 'package:billetudo/features/transactions/presentation/cubit/category_quick_picker_state.dart';
+import 'package:billetudo/features/transactions/presentation/widgets/numeric_keypad.dart';
 import 'package:billetudo/features/transactions/presentation/widgets/transaction_header_button.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
@@ -655,5 +656,55 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Lista de pagos programados'), findsOneWidget);
     });
+  });
+
+  testWidgets(
+      'el check del header liquida la operación pendiente antes de submit (#44)',
+      (tester) async {
+    when(() => cubit.submit()).thenAnswer((_) async {});
+    await pumpForm(
+      tester,
+      ScheduledPaymentFormState(
+        status: ScheduledPaymentFormStatus.ready,
+        accountId: 'acc-1',
+        accountName: 'Bancolombia',
+        currency: 'COP',
+      ),
+    );
+
+    await tester.tap(find.byTooltip('Editar monto'));
+    await tester.pumpAndSettle();
+
+    Future<void> tapDigit(int digit) async {
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NumericKeypad),
+          matching: find.text('$digit'),
+        ),
+      );
+      await tester.pump();
+    }
+
+    await tapDigit(1);
+    for (var i = 0; i < 6; i++) {
+      await tapDigit(0);
+    }
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NumericKeypad),
+        matching: find.byIcon(LucideIcons.plus),
+      ),
+    );
+    await tester.pump();
+    await tapDigit(3);
+    for (var i = 0; i < 5; i++) {
+      await tapDigit(0);
+    }
+
+    await tester.tap(find.byTooltip('Guardar'));
+    await tester.pump();
+
+    verify(() => cubit.amountChanged(130000000)).called(1);
+    verify(() => cubit.submit()).called(1);
   });
 }

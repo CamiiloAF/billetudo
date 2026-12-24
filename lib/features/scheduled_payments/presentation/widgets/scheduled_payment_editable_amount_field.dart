@@ -10,6 +10,32 @@ import '../../../transactions/presentation/cubit/transaction_form_state.dart'
 import '../../../transactions/presentation/widgets/numeric_keypad.dart';
 import '../utils/calculator_amount_buffer.dart';
 
+/// Lets a parent flush the field's pending calculator operation before it
+/// reads the amount for a save/confirm action of its own.
+///
+/// The buffer (operator + operand) lives inside the field because it is pure
+/// entry state, but the Save / Confirm buttons live in the parent. Without
+/// this handshake a tap on one of those buttons would read the incomplete
+/// right operand (e.g. 300.000 instead of 1.000.000 + 300.000).
+class ScheduledPaymentAmountFieldController {
+  _ScheduledPaymentEditableAmountFieldState? _state;
+
+  void _attach(_ScheduledPaymentEditableAmountFieldState state) {
+    _state = state;
+  }
+
+  void _detach(_ScheduledPaymentEditableAmountFieldState state) {
+    if (identical(_state, state)) {
+      _state = null;
+    }
+  }
+
+  /// Evaluates a pending operator/operand pair through the field's
+  /// `onChanged`, exactly as the `=` key would. No-op when there is nothing
+  /// pending; does not change whether the keypad is expanded.
+  void settlePendingOperation() => _state?._settlePendingOperation();
+}
+
 /// The editable amount row shared by the template form's own "Zona Fija"
 /// (`ScheduledPaymentAmountFixedZone`) and the confirmation sheet (criterion
 /// 8): tapping it expands the same calculator [NumericKeypad] Transacciones
@@ -33,6 +59,7 @@ class ScheduledPaymentEditableAmountField extends StatefulWidget {
     this.valueColor,
     this.amountPrefix = '',
     this.confirmEnabled = true,
+    this.controller,
     super.key,
   });
 
@@ -44,6 +71,10 @@ class ScheduledPaymentEditableAmountField extends StatefulWidget {
   /// confirmation sheet passes `false`: it carries its own Confirmar button,
   /// so the keypad's `=` spans the full width there instead.
   final bool confirmEnabled;
+
+  /// Optional parent hook to flush a pending calculation before an action
+  /// owned by that parent (header Save, sheet Confirmar) reads the amount.
+  final ScheduledPaymentAmountFieldController? controller;
 
   /// Already localized. `null` falls back to the form's generic "Monto"; the
   /// confirmation sheet passes "Monto a registrar"/"Monto a transferir".
@@ -76,9 +107,19 @@ class _ScheduledPaymentEditableAmountFieldState
   int? _lastEmitted;
 
   @override
+  void initState() {
+    super.initState();
+    widget.controller?._attach(this);
+  }
+
+  @override
   void didUpdateWidget(
       covariant ScheduledPaymentEditableAmountField oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.controller != oldWidget.controller) {
+      oldWidget.controller?._detach(this);
+      widget.controller?._attach(this);
+    }
     if (widget.amountMinor != oldWidget.amountMinor &&
         widget.amountMinor != _lastEmitted) {
       setState(() {
@@ -86,6 +127,12 @@ class _ScheduledPaymentEditableAmountFieldState
         _expanded = false;
       });
     }
+  }
+
+  @override
+  void dispose() {
+    widget.controller?._detach(this);
+    super.dispose();
   }
 
   /// A buffer preloaded with an external amount (initial value, or a reset
@@ -110,6 +157,15 @@ class _ScheduledPaymentEditableAmountFieldState
     widget.onChanged(next.amountMinor);
   }
 
+  /// Evaluates the pending binary operation (if any) and reports its result
+  /// through `onChanged`, leaving the buffer exactly as the `=` key would.
+  void _settlePendingOperation() {
+    if (_buffer.calcOperator == null || _buffer.calcOperand == null) {
+      return;
+    }
+    _apply(_buffer.equalsPressed());
+  }
+
   // Dismissing the system keyboard before expanding is the actual fix for
   // `docs/dev-runs/` HU-05 overflow: on a real device (unlike a mocked
   // `flutter test` TextInput channel), the on-screen keyboard stays up from
@@ -122,7 +178,13 @@ class _ScheduledPaymentEditableAmountFieldState
     setState(() => _expanded = true);
   }
 
-  void _collapse() => setState(() => _expanded = false);
+  void _collapse() {
+    // Collapsing is also the keypad's Confirm key: commit any pending
+    // arithmetic before hiding the keypad, so a later Save cannot read only
+    // the right operand.
+    _settlePendingOperation();
+    setState(() => _expanded = false);
+  }
 
   @override
   Widget build(BuildContext context) {

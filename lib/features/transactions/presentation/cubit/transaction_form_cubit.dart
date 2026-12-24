@@ -654,8 +654,14 @@ class TransactionFormCubit extends Cubit<TransactionFormState> {
   void noteFocused() =>
       emit(state.copyWith(focusedField: TransactionFormFocusedField.note));
 
-  void fieldBlurred() =>
-      emit(state.copyWith(focusedField: TransactionFormFocusedField.none));
+  void fieldBlurred() {
+    // Collapsing the amount zone (its chevron or keypad Confirm) is also the
+    // moment the field is committed: evaluate a pending operation before
+    // hiding the keypad, so the value the user sees after collapsing is the
+    // one later read by validation/save.
+    amountEqualsPressed();
+    emit(state.copyWith(focusedField: TransactionFormFocusedField.none));
+  }
 
   /// Dismisses the edit-impact warning without confirming the write.
   void editImpactDismissed() => emit(state.copyWith(clearEditImpact: true));
@@ -666,6 +672,10 @@ class TransactionFormCubit extends Cubit<TransactionFormState> {
   /// `state.editImpact` is populated instead, so the caller can show the
   /// warning sheet and call `submit(confirmed: true)` to proceed.
   Future<void> submit({bool confirmed = false}) async {
+    // Guard relies on `amountMinor` only; settle an expression still waiting
+    // for `=` before validating/persisting, so a header-check tap can never
+    // save its right operand instead of the operation's result.
+    amountEqualsPressed();
     final TransactionDraft draft;
     switch (_buildDraft()) {
       case Left(value: final failure):

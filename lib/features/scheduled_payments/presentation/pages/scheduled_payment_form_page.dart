@@ -27,6 +27,7 @@ import '../cubit/scheduled_payment_form_cubit.dart';
 import '../cubit/scheduled_payment_form_state.dart';
 import '../widgets/scheduled_payment_amount_fixed_zone.dart';
 import '../widgets/scheduled_payment_date_field.dart';
+import '../widgets/scheduled_payment_editable_amount_field.dart';
 import '../widgets/scheduled_payment_frequency_unit_chips.dart';
 import '../widgets/scheduled_payment_installment_banner.dart';
 import '../widgets/scheduled_payment_interval_stepper.dart';
@@ -49,6 +50,8 @@ class ScheduledPaymentFormPage extends StatefulWidget {
 
 class _ScheduledPaymentFormPageState extends State<ScheduledPaymentFormPage> {
   final FormErrorScrollController _errorScroll = FormErrorScrollController();
+  final ScheduledPaymentAmountFieldController _amountController =
+      ScheduledPaymentAmountFieldController();
 
   @override
   Widget build(BuildContext context) {
@@ -169,7 +172,15 @@ class _ScheduledPaymentFormPageState extends State<ScheduledPaymentFormPage> {
                   background: colors.primary,
                   foreground: colors.onPrimary,
                   tooltip: l10n.commonSave,
-                  onPressed: state.isSaving ? null : cubit.submit,
+                  onPressed: state.isSaving
+                      ? null
+                      : () {
+                          // Save reads the amount from the cubit, while an
+                          // unevaluated expression lives in the keypad
+                          // widget. Settle it first (same result as `=`).
+                          _amountController.settlePendingOperation();
+                          unawaited(cubit.submit());
+                        },
                 ),
               ),
             ],
@@ -191,6 +202,7 @@ class _ScheduledPaymentFormPageState extends State<ScheduledPaymentFormPage> {
                             MoneyFormatter.parseMinor(state.amountText) ?? 0,
                         currency: state.currency,
                         onChanged: cubit.amountChanged,
+                        amountController: _amountController,
                         errorText: switch (state.failedField) {
                           ScheduledPaymentDraft.fieldAmountMinor =>
                             l10n.scheduledPaymentErrorAmount,

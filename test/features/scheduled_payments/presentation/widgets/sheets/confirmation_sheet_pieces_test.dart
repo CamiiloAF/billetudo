@@ -1,10 +1,13 @@
 import 'package:billetudo/core/l10n/gen/app_localizations.dart';
 import 'package:billetudo/core/theme/app_theme.dart';
 import 'package:billetudo/features/scheduled_payments/domain/entities/scheduled_payment.dart';
+import 'package:billetudo/features/scheduled_payments/presentation/widgets/scheduled_payment_editable_amount_field.dart';
 import 'package:billetudo/features/scheduled_payments/presentation/widgets/sheets/confirmation_sheet.dart';
 import 'package:billetudo/features/scheduled_payments/presentation/widgets/sheets/scheduled_payment_view_details_link.dart';
+import 'package:billetudo/features/transactions/presentation/widgets/numeric_keypad.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 /// Widget tests for the smallest pieces of the confirmation sheet (item 2/3 of
 /// the design pass): the "Acumuladas" strip, the sheet head and the
@@ -154,5 +157,87 @@ void main() {
 
       expect(called, isTrue);
     });
+  });
+
+  testWidgets(
+      'Confirmar evalúa la operación pendiente del monto antes de confirmar (#44)',
+      (tester) async {
+    tester.view.physicalSize = const Size(1170, 3000);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    var amountMinor = 0;
+    var confirmed = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(),
+        locale: const Locale('es'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: StatefulBuilder(
+            builder: (context, setState) => ConfirmationSheetFields(
+              scheduledPaymentId: 'sp-1',
+              type: ScheduledPaymentType.expense,
+              currency: 'COP',
+              isTransfer: false,
+              frequency: ScheduledPaymentFrequency.monthly,
+              date: DateTime(2026, 7, 15),
+              accountId: 'acc-1',
+              accountName: 'Efectivo',
+              amountMinor: amountMinor,
+              templateAmountMinor: 0,
+              isSaving: false,
+              pendingCountForTemplate: 1,
+              oldestPendingDate: DateTime(2026, 7, 15),
+              onDateChanged: (_) {},
+              onAccountSelected: (_, __) {},
+              onAmountChanged: (value) => setState(() => amountMinor = value),
+              onConfirm: () => confirmed = true,
+              onSkip: () {},
+              onSnooze: () {},
+              onEdit: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.byType(ScheduledPaymentAmountCollapsed));
+    await tester.pumpAndSettle();
+
+    Future<void> tapDigit(int digit) async {
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NumericKeypad),
+          matching: find.text('$digit'),
+        ),
+      );
+      await tester.pump();
+    }
+
+    await tapDigit(1);
+    for (var i = 0; i < 6; i++) {
+      await tapDigit(0);
+    }
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NumericKeypad),
+        matching: find.byIcon(LucideIcons.plus),
+      ),
+    );
+    await tester.pump();
+    await tapDigit(3);
+    for (var i = 0; i < 5; i++) {
+      await tapDigit(0);
+    }
+
+    await tester.ensureVisible(find.text('Confirmar'));
+    await tester.tap(find.text('Confirmar'));
+    await tester.pump();
+
+    expect(confirmed, isTrue);
+    expect(amountMinor, 130000000);
   });
 }

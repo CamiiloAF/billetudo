@@ -675,7 +675,17 @@ class ConfirmationSheetFields extends StatelessWidget {
   final VoidCallback? onViewDetails;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      _SheetFieldsWithAmountController(fields: this);
+
+  /// Kept as a method so the controller-owning wrapper stays tiny: the amount
+  /// field's local calculator buffer must be settled before this widget's
+  /// own Confirmar button reads the amount (see
+  /// [ScheduledPaymentAmountFieldController]).
+  Widget _build(
+    BuildContext context,
+    ScheduledPaymentAmountFieldController amountController,
+  ) {
     final l10n = AppLocalizations.of(context);
     final colors = context.colors;
     final resolvedAccountName = accountName ?? transferAccountName ?? '';
@@ -795,6 +805,7 @@ class ConfirmationSheetFields extends StatelessWidget {
                     child: ScheduledPaymentEditableAmountField(
                       amountMinor: amountMinor,
                       currency: currency,
+                      controller: amountController,
                       label: isTransfer
                           ? l10n.scheduledConfirmationSheetTransferAmountLabel
                           : l10n.scheduledConfirmationSheetAmountLabel,
@@ -841,7 +852,12 @@ class ConfirmationSheetFields extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           child: FilledButton.icon(
-            onPressed: isSaving ? null : onConfirm,
+            onPressed: isSaving
+                ? null
+                : () {
+                    amountController.settlePendingOperation();
+                    onConfirm();
+                  },
             icon: Icon(isGuided ? LucideIcons.arrowRight : LucideIcons.check,
                 size: 18),
             label: Text(
@@ -874,4 +890,27 @@ class ConfirmationSheetFields extends StatelessWidget {
       onAccountSelected(account.id, account.name);
     }
   }
+}
+
+/// Owns the stable amount-field controller for the otherwise stateless
+/// [ConfirmationSheetFields] body. Its state must survive the cubit's
+/// rebuilds triggered by `onAmountChanged`.
+class _SheetFieldsWithAmountController extends StatefulWidget {
+  const _SheetFieldsWithAmountController({required this.fields});
+
+  final ConfirmationSheetFields fields;
+
+  @override
+  State<_SheetFieldsWithAmountController> createState() =>
+      _SheetFieldsWithAmountControllerState();
+}
+
+class _SheetFieldsWithAmountControllerState
+    extends State<_SheetFieldsWithAmountController> {
+  final ScheduledPaymentAmountFieldController _amountController =
+      ScheduledPaymentAmountFieldController();
+
+  @override
+  Widget build(BuildContext context) =>
+      widget.fields._build(context, _amountController);
 }

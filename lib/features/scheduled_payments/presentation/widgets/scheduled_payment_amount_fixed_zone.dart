@@ -19,6 +19,7 @@ class ScheduledPaymentAmountFixedZone extends StatelessWidget {
     required this.currency,
     required this.onChanged,
     this.errorText,
+    this.amountController,
     super.key,
   });
 
@@ -30,6 +31,9 @@ class ScheduledPaymentAmountFixedZone extends StatelessWidget {
   /// amount). Shown as a message anchored above the zone so Guardar no longer
   /// feels like a silent no-op.
   final String? errorText;
+
+  /// Optional hook to settle a pending calculator operation before Guardar.
+  final ScheduledPaymentAmountFieldController? amountController;
 
   @override
   Widget build(BuildContext context) {
@@ -61,6 +65,7 @@ class ScheduledPaymentAmountFixedZone extends StatelessWidget {
               ScheduledPaymentEditableAmountField(
                 amountMinor: amountMinor,
                 currency: currency,
+                controller: amountController,
                 // Pencil paints the anchored amount in `$text-primary`: the
                 // brand violet is for the keypad/actions, not for the value.
                 valueColor: colors.textPrimary,

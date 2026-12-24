@@ -210,6 +210,63 @@ void main() {
       },
       verify: (cubit) => expect(cubit.state.amountMinor, 0),
     );
+
+    blocTest<TransactionFormCubit, TransactionFormState>(
+      'colapsar/desenfocar evalúa la operación pendiente (issue #44)',
+      build: build,
+      act: (cubit) async {
+        await cubit.load(null);
+        cubit.amountDigitPressed(1);
+        for (var i = 0; i < 6; i++) {
+          cubit.amountDigitPressed(0);
+        }
+        cubit.amountOperatorPressed(CalcOperator.add);
+        cubit.amountDigitPressed(3);
+        for (var i = 0; i < 5; i++) {
+          cubit.amountDigitPressed(0);
+        }
+        cubit.fieldBlurred();
+      },
+      verify: (cubit) {
+        expect(cubit.state.amountMinor, 130000000);
+        expect(cubit.state.calcOperator, isNull);
+        expect(cubit.state.focusedField, TransactionFormFocusedField.none);
+      },
+    );
+
+    blocTest<TransactionFormCubit, TransactionFormState>(
+      'submit evalúa la operación pendiente antes de guardar (issue #44)',
+      setUp: () {
+        when(() => createTransaction(any()))
+            .thenAnswer((_) async => Right(buildTransaction()));
+        when(() => setTransactionTags(any(), any()))
+            .thenAnswer((_) async => const Right(unit));
+      },
+      build: build,
+      act: (cubit) async {
+        await cubit.load(null);
+        cubit
+          ..accountSelected('acc-1', 'Cuenta 1')
+          ..categorySelected('cat-1', CategoryKind.expense, 'Comida')
+          ..amountDigitPressed(1);
+        for (var i = 0; i < 6; i++) {
+          cubit.amountDigitPressed(0);
+        }
+        cubit.amountOperatorPressed(CalcOperator.add);
+        cubit.amountDigitPressed(3);
+        for (var i = 0; i < 5; i++) {
+          cubit.amountDigitPressed(0);
+        }
+        await cubit.submit();
+      },
+      verify: (cubit) {
+        expect(cubit.state.status, TransactionFormStatus.saved);
+        final draft = verify(() => createTransaction(captureAny()))
+            .captured
+            .single as TransactionDraft;
+        expect(draft.amountMinor, 130000000);
+      },
+    );
   });
 
   group('crear (HU-01/02/03)', () {
