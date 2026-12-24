@@ -80,6 +80,27 @@ mantiene `$555,6` y el `NumericKeypad` sigue visible).
   (hero excedido + proyección), **44-D** (avisos duplicados) y **44-E** (fecha objetivo de la
   meta). No se tocaron en esta tanda.
 
+## Segunda tanda — 44-A y 44-D (2026-12-24)
+
+- **44-A — filtro Tipo en modo enlace.** `TransactionsLinkMode.requiredType` now reaches
+  `TransactionsSearchRow` → `openUnifiedFiltersSheet` → `UnifiedFiltersSheet`: the sheet hides
+  the TIPO section, seeds the working filter with that type and `openUnifiedFiltersSheet` forces
+  `types: {lockedType}` even after "Limpiar todo". Test de página en
+  `transactions_page_link_mode_test.dart`. Commit `ec647c73`.
+- **44-D — avisos duplicados del mismo emisor.** `NoticesCubit._resolveDuplicate` now accepts
+  `sameIssuer: true` high-confidence candidates (the ones `FindDuplicateCandidates` already
+  returned for authorization+settlement), and `_recompute` folds the pair into one grouped card
+  with `CaptureGroupView.sameIssuer` / la leyenda nueva «Dos avisos del mismo movimiento»
+  (es+en, l10n regenerado). Las dos filas siguen intactas en la base. Tests en
+  `notices_cubit_test.dart` y `grouped_capture_card_test.dart`. Commit `ae0513b2`.
+- **Verificación de la tanda:** `flutter analyze` limpio; `flutter test
+  test/features/transactions/presentation test/features/capture` → **1117 tests, todos verdes**.
+- **Bloqueo de UI:** la app Pencil está abierta pero su MCP no contestó (`get_app_state` y
+  `open_document` dieron timeout de 62 s, repetido). CUA tampoco pudo leerla (falta permiso de
+  Accessibility) para recuperarla. Por la regla del repo (`CLAUDE.md`: sin acceso al `.pen` la
+  UI se detiene; no se implementa a ciegas contra el `.md`) **44-C, 44-E y 44-B no se
+  implementaron**. Quedan pendientes de que Pencil vuelva a responder.
+
 ## Resultado
 
 10 issues abiertos. **7 resueltos** se cerraron como completados, **1 se descartó** (duplicado
