@@ -159,18 +159,45 @@ IconData captureIcon(TransactionType type) => type == TransactionType.income
 /// clause is dropped, never printed as a mismatch, when
 /// [CaptureDuplicateView.accountMatches] is `false` — the account is itself a
 /// guess (HU-03), so a mismatch there is not evidence against the duplicate.
+///
+/// The distance is humanized by its magnitude: minutes below an hour, hours
+/// below a day, days beyond that. A raw minute count used to be printed at
+/// every size, which is how the inbox once showed "2468 minutos antes" for a
+/// transaction 41 hours (nearly two days) away from the capture. Days are a
+/// defensive fallback: with `FindDuplicateCandidates`'s same-moment rule the
+/// two dates are never that far apart, but the formatter must still never
+/// print a number that absurd. Direction keeps its meaning — "antes" when the
+/// existing transaction is before the capture, "después" when it is after.
 String captureDuplicateVerdict(
   AppLocalizations l10n, {
   required DateTime capturePostedAt,
   required CaptureDuplicateView duplicate,
 }) {
-  final diffMinutes = capturePostedAt.difference(duplicate.date).inMinutes;
-  final minutesPart = diffMinutes >= 0
-      ? l10n.captureDuplicateVerdictMinutesBefore(diffMinutes)
-      : l10n.captureDuplicateVerdictMinutesAfter(-diffMinutes);
+  final diff = capturePostedAt.difference(duplicate.date);
+  // `Duration.inMinutes` truncates toward zero for negatives, so both the
+  // direction and the magnitude are read off the signed `diff` and its
+  // absolute value respectively.
+  final distance = diff.abs();
+  final String distancePart;
+  if (distance < const Duration(hours: 1)) {
+    final minutes = distance.inMinutes;
+    distancePart = diff.isNegative
+        ? l10n.captureDuplicateVerdictMinutesAfter(minutes)
+        : l10n.captureDuplicateVerdictMinutesBefore(minutes);
+  } else if (distance < const Duration(days: 1)) {
+    final hours = distance.inHours;
+    distancePart = diff.isNegative
+        ? l10n.captureDuplicateVerdictHoursAfter(hours)
+        : l10n.captureDuplicateVerdictHoursBefore(hours);
+  } else {
+    final days = distance.inDays;
+    distancePart = diff.isNegative
+        ? l10n.captureDuplicateVerdictDaysAfter(days)
+        : l10n.captureDuplicateVerdictDaysBefore(days);
+  }
   return [
     l10n.captureDuplicateVerdictSameAmount,
-    minutesPart,
+    distancePart,
     if (duplicate.accountMatches) l10n.captureDuplicateVerdictSameAccount,
   ].join(' · ');
 }

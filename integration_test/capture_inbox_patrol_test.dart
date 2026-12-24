@@ -345,11 +345,14 @@ void main() {
       final now = DateTime.now();
 
       // A transaction the user already typed by hand, same amount/currency/
-      // type and inside the ±48h "posible duplicado" window
-      // (`FindDuplicateCandidates.transactionWindow`) — the only path today
-      // that reaches a discard action (see file header: `PendingCaptureCard`
-      // itself carries no discard affordance, only `DuplicateCompareCard`
-      // does).
+      // type and on the same local calendar day as the capture — the "posible
+      // duplicado" rule (`FindDuplicateCandidates._isSameMoment`): same
+      // calendar day, or `sameMomentGrace` (2h) apart, over a 26h
+      // `transactionLookupWindow` lookup bound. Both rows use `now`, so they
+      // are the same moment by either half of the rule. This is the only path
+      // today that reaches a discard action (see file header:
+      // `PendingCaptureCard` itself carries no discard affordance, only
+      // `DuplicateCompareCard` does).
       await db.into(db.transactions).insert(
             TransactionsCompanion.insert(
               accountId: account.id,

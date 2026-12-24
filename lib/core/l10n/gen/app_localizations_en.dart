@@ -6961,6 +6961,50 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String captureDuplicateVerdictHoursBefore(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours before',
+      one: '1 hour before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String captureDuplicateVerdictHoursAfter(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours after',
+      one: '1 hour after',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String captureDuplicateVerdictDaysBefore(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days before',
+      one: '1 day before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String captureDuplicateVerdictDaysAfter(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days after',
+      one: '1 day after',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get captureDuplicateVerdictSameAccount => 'same account';
 
   @override

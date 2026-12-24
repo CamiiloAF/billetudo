@@ -11344,6 +11344,30 @@ abstract class AppLocalizations {
   /// **'{minutes, plural, =0{Menos de 1 minuto después} =1{1 minuto después} other{{minutes} minutos después}}'**
   String captureDuplicateVerdictMinutesAfter(int minutes);
 
+  /// No description provided for @captureDuplicateVerdictHoursBefore.
+  ///
+  /// In es, this message translates to:
+  /// **'{hours, plural, =1{1 hora antes} other{{hours} horas antes}}'**
+  String captureDuplicateVerdictHoursBefore(int hours);
+
+  /// No description provided for @captureDuplicateVerdictHoursAfter.
+  ///
+  /// In es, this message translates to:
+  /// **'{hours, plural, =1{1 hora después} other{{hours} horas después}}'**
+  String captureDuplicateVerdictHoursAfter(int hours);
+
+  /// No description provided for @captureDuplicateVerdictDaysBefore.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =1{1 día antes} other{{days} días antes}}'**
+  String captureDuplicateVerdictDaysBefore(int days);
+
+  /// No description provided for @captureDuplicateVerdictDaysAfter.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =1{1 día después} other{{days} días después}}'**
+  String captureDuplicateVerdictDaysAfter(int days);
+
   /// No description provided for @captureDuplicateVerdictSameAccount.
   ///
   /// In es, this message translates to:

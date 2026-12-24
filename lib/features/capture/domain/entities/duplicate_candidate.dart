@@ -4,9 +4,10 @@ import '../../../transactions/domain/entities/transaction.dart';
 import 'pending_capture.dart';
 
 /// How much the app trusts a duplicate match (HU-07).
-///  - [possible]: heuristic. Same amount and currency within a wide window,
-///    against something the user may have typed by hand a day later. Shown as
-///    "posible duplicado" so the user can compare and decide.
+///  - [possible]: heuristic. Same amount and currency, and the same local
+///    calendar day as the notice (or minutes apart across midnight), against
+///    something the user may have recorded by hand. Shown as "posible
+///    duplicado" so the user can compare and decide.
 ///  - [high]: same amount and currency within minutes, from a different
 ///    issuer — the wallet + bank pairing of one NFC payment. Presented
 ///    grouped as a single proposed movement.
