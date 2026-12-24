@@ -43,6 +43,13 @@ abstract final class GoalFormat {
     return DateFormat.yMMMd(locale).format(date);
   }
 
+  /// Day and month as the projection sentence spells it: "15 de diciembre".
+  /// `MMMd` uses each locale's own order and wording (English: "December 15").
+  static String dayMonth(BuildContext context, DateTime date) {
+    final locale = Localizations.localeOf(context).toString();
+    return DateFormat.MMMMd(locale).format(date);
+  }
+
   /// Full month name, "12 de julio de 2026" — the movement detail sheet's
   /// own "Fecha" row (`N8Dv2e`), more formal than [dateLong]'s abbreviation.
   static String dateFull(BuildContext context, DateTime date) {

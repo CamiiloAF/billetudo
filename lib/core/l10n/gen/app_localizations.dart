@@ -6725,11 +6725,11 @@ abstract class AppLocalizations {
   /// **'Aporta un poco más para ver tu ritmo de ahorro'**
   String get goalProjectionInsufficientHistory;
 
-  /// No description provided for @goalProjectionMonthlyNeeded.
+  /// Proyección cuando no hay historial o no hay ritmo: cuánto aportar al mes y la fecha objetivo elegida.
   ///
   /// In es, this message translates to:
-  /// **'Necesitas aportar {amount} al mes para llegar a tu fecha'**
-  String goalProjectionMonthlyNeeded(String amount);
+  /// **'{amount} al mes te lleva a tu meta el {date}.'**
+  String goalProjectionMonthlyNeeded(String amount, String date);
 
   /// No description provided for @goalProjectionOnPace.
   ///

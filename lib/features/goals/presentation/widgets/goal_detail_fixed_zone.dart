@@ -109,7 +109,12 @@ class GoalDetailFixedZone extends StatelessWidget {
         const SizedBox(height: 6),
         Center(
           child: Text(
-            _projectionText(l10n, context, detail.projection),
+            _projectionText(
+              l10n,
+              context,
+              detail.projection,
+              goal.targetDate,
+            ),
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(
               fontSize: 13,
@@ -182,6 +187,7 @@ class GoalDetailFixedZone extends StatelessWidget {
     AppLocalizations l10n,
     BuildContext context,
     GoalProjection projection,
+    DateTime? targetDate,
   ) {
     switch (projection.kind) {
       case GoalProjectionKind.noTargetDate:
@@ -191,11 +197,18 @@ class GoalDetailFixedZone extends StatelessWidget {
       case GoalProjectionKind.insufficientHistory:
       case GoalProjectionKind.noPace:
         final needed = projection.monthlyContributionNeededMinor;
-        return needed == null
-            ? l10n.goalProjectionInsufficientHistory
-            : l10n.goalProjectionMonthlyNeeded(
-                GoalFormat.amount(needed, detail.progress.goal.currency),
-              );
+        if (needed == null) {
+          return l10n.goalProjectionInsufficientHistory;
+        }
+        if (targetDate == null) {
+          return l10n.goalProjectionInsufficientHistory;
+        }
+        // Pencil `xEqbd`/`q2zQv`: "$X al mes te lleva a tu meta el 15 de
+        // diciembre." — the chosen date is the missing datum of this state.
+        return l10n.goalProjectionMonthlyNeeded(
+          GoalFormat.amount(needed, detail.progress.goal.currency),
+          GoalFormat.dayMonth(context, targetDate),
+        );
       case GoalProjectionKind.projected:
         final date = projection.estimatedDate;
         return date == null

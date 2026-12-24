@@ -3966,8 +3966,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aporta un poco más para ver tu ritmo de ahorro';
 
   @override
-  String goalProjectionMonthlyNeeded(String amount) {
-    return 'Necesitas aportar $amount al mes para llegar a tu fecha';
+  String goalProjectionMonthlyNeeded(String amount, String date) {
+    return '$amount al mes te lleva a tu meta el $date.';
   }
 
   @override

@@ -3958,8 +3958,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Contribute a bit more to see your savings pace';
 
   @override
-  String goalProjectionMonthlyNeeded(String amount) {
-    return 'You need to contribute $amount a month to reach your date';
+  String goalProjectionMonthlyNeeded(String amount, String date) {
+    return '$amount a month gets you to your goal on $date.';
   }
 
   @override

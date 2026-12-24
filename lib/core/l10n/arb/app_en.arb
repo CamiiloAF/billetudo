@@ -1642,7 +1642,7 @@
   "goalProjectionNoTargetDate": "No target date set",
   "goalProjectionOverdue": "The date you picked already passed and your goal is still on track. Set a new one and we'll re-project your arrival.",
   "goalProjectionInsufficientHistory": "Contribute a bit more to see your savings pace",
-  "goalProjectionMonthlyNeeded": "You need to contribute {amount} a month to reach your date",
+  "goalProjectionMonthlyNeeded": "{amount} a month gets you to your goal on {date}.",
   "goalProjectionOnPace": "At your pace, you'll get there in {month}",
   "goalMilestoneTitle": "You reached {pct}%!",
   "goalMilestonePercent": "{pct}%",

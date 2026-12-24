@@ -3329,10 +3329,14 @@
   "@goalProjectionOverdue": {},
   "goalProjectionInsufficientHistory": "Aporta un poco más para ver tu ritmo de ahorro",
   "@goalProjectionInsufficientHistory": {},
-  "goalProjectionMonthlyNeeded": "Necesitas aportar {amount} al mes para llegar a tu fecha",
+  "goalProjectionMonthlyNeeded": "{amount} al mes te lleva a tu meta el {date}.",
   "@goalProjectionMonthlyNeeded": {
+    "description": "Proyección cuando no hay historial o no hay ritmo: cuánto aportar al mes y la fecha objetivo elegida.",
     "placeholders": {
       "amount": {
+        "type": "String"
+      },
+      "date": {
         "type": "String"
       }
     }

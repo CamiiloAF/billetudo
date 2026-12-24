@@ -82,7 +82,8 @@ void main() {
         remainingMinor: 0,
       ),
       history: [
-        buildGoalContribution(id: 'm1', amountMinor: 2000000, date: DateTime(2026, 5, 1)),
+        buildGoalContribution(
+            id: 'm1', amountMinor: 2000000, date: DateTime(2026, 5, 1)),
       ],
     ),
   );
@@ -192,7 +193,8 @@ void main() {
         monthlyContributionNeededMinor: 380000,
       ),
       history: [
-        buildGoalContribution(id: 'm1', amountMinor: 100000, date: DateTime(2026, 7, 20)),
+        buildGoalContribution(
+            id: 'm1', amountMinor: 100000, date: DateTime(2026, 7, 20)),
       ],
     ),
   );
@@ -212,7 +214,8 @@ void main() {
         displayedPercent: 30,
       ),
       history: [
-        buildGoalContribution(id: 'm1', amountMinor: 1200000, date: DateTime(2026, 6, 1)),
+        buildGoalContribution(
+            id: 'm1', amountMinor: 1200000, date: DateTime(2026, 6, 1)),
       ],
     ),
   );
@@ -234,7 +237,8 @@ void main() {
       ),
       projection: const GoalProjection(kind: GoalProjectionKind.overdue),
       history: [
-        buildGoalContribution(id: 'm1', amountMinor: 700000, date: DateTime(2026, 3, 1)),
+        buildGoalContribution(
+            id: 'm1', amountMinor: 700000, date: DateTime(2026, 3, 1)),
       ],
     ),
   );
@@ -367,6 +371,8 @@ void main() {
         'projection_insufficient_history_$suffix',
         brightness: brightness,
       );
+      // Pencil xEqbd/q2zQv: the sentence names the chosen target date.
+      expect(find.textContaining('1 de diciembre'), findsOneWidget);
     });
 
     testWidgets('proyección: sin fecha objetivo ($suffix)', (tester) async {
@@ -387,7 +393,8 @@ void main() {
       );
     });
 
-    testWidgets('historial vacío: meta recién creada ($suffix)', (tester) async {
+    testWidgets('historial vacío: meta recién creada ($suffix)',
+        (tester) async {
       await golden(
         tester,
         emptyHistoryState,
