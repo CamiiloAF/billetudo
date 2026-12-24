@@ -260,6 +260,8 @@ Ingreso, ver la lista vacía y no entender por qué. `openUnifiedFiltersSheet` n
 
 ### 44-B · Rediseño/condensación de Movimientos, saldos por cuenta y evaluar drawer (L)
 
+> 2026-12-24: propuestas A/B/C en `docs/fixes/movimientos-redesign-proposals.md`; saldos inline ya implementados (`51663eed`).
+
 **Evidencia.** El commit `8bf63186` ya quitó el carrusel de saldo e introdujo el chrome
 scroll-aware, pero la pantalla sigue apilando: header, buscador, chips de cuenta, Period
 Stepper, filtros, banner de enlace, capturas pendientes, totales y lista. El saldo por cuenta
