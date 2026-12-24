@@ -1,8 +1,12 @@
+import 'package:billetudo/core/di/injection.dart';
+import 'package:billetudo/core/error/result.dart';
+import 'package:billetudo/features/transactions/domain/entities/tag.dart';
 import 'package:billetudo/features/transactions/domain/entities/transaction.dart';
 import 'package:billetudo/features/transactions/domain/entities/transaction_filter.dart';
 import 'package:billetudo/features/transactions/domain/entities/transaction_with_details.dart';
 import 'package:billetudo/features/transactions/presentation/cubit/transactions_list_cubit.dart';
 import 'package:billetudo/features/transactions/presentation/cubit/transactions_list_state.dart';
+import 'package:billetudo/features/transactions/presentation/cubit/unified_filters_cubit.dart';
 import 'package:billetudo/features/transactions/presentation/pages/transactions_page.dart';
 import 'package:billetudo/features/transactions/presentation/widgets/transaction_row.dart';
 import 'package:billetudo/features/transactions/presentation/widgets/transactions_link_mode.dart';
@@ -14,12 +18,15 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../../categories/presentation/widgets/pump_widget.dart';
 import '../../transaction_fixtures.dart';
+import '../usecase_mocks.dart';
 
 class MockTransactionsListCubit extends MockCubit<TransactionsListState>
     implements TransactionsListCubit {}
 
 void main() {
   late MockTransactionsListCubit listCubit;
+
+  setUpAll(() => registerFallbackValue(TransactionFilter()));
 
   setUp(() => listCubit = MockTransactionsListCubit());
 
@@ -337,5 +344,47 @@ void main() {
 
       expect(find.byType(TransactionRow), findsOneWidget);
     });
+  });
+
+  testWidgets(
+      'tipo requerido: el sheet de Filtros no ofrece TIPO y aplica solo ese tipo (#44)',
+      (tester) async {
+    final watchTags = MockWatchTags();
+    when(watchTags.call).thenAnswer((_) => Stream.value(const Right(<Tag>[])));
+    getIt.registerFactory<UnifiedFiltersCubit>(
+      () => UnifiedFiltersCubit(watchTags),
+    );
+    addTearDown(getIt.reset);
+    when(() => listCubit.updateFilter(any())).thenAnswer((_) async {});
+
+    await pump(
+      tester,
+      linkMode: TransactionsLinkMode(
+        bannerTitle: 'Enlazar a Crédito · Yo debo',
+        bannerBody: 'body',
+        onCancel: () {},
+        onLinkTransaction: (_) async {},
+        requiredType: TransactionType.expense,
+        notBefore: DateTime(2000),
+      ),
+    );
+
+    await tester.tap(find.byTooltip('Filtros'));
+    await tester.pumpAndSettle();
+
+    // The type is an invariant of the link flow, not a selectable filter.
+    expect(find.text('TIPO'), findsNothing);
+    expect(find.text('FECHA'), findsOneWidget);
+
+    // Even "Limpiar todo" cannot reopen the list to the other types.
+    await tester.tap(find.text('Limpiar todo'));
+    await tester.pump();
+    await tester.tap(find.text('Aplicar'));
+    await tester.pumpAndSettle();
+
+    final applied = verify(() => listCubit.updateFilter(captureAny()))
+        .captured
+        .single as TransactionFilter;
+    expect(applied.types, {TransactionType.expense});
   });
 }

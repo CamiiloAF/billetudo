@@ -30,11 +30,17 @@ class UnifiedFiltersSheet extends StatelessWidget {
   const UnifiedFiltersSheet({
     required this.initialFilter,
     required this.budgetOptions,
+    this.lockedType,
     super.key,
   });
 
   final TransactionFilter initialFilter;
   final List<BudgetPeriodOption> budgetOptions;
+
+  /// When the list is in link mode, a transaction type its target requires is
+  /// not a choice: the Tipo section is hidden and the working filter is seeded
+  /// with this type, so the other types can never be picked from this sheet.
+  final TransactionType? lockedType;
 
   /// Resolves to the [UnifiedFiltersResult] applied via "Aplicar" (or the
   /// header/footer "Limpiar" actions), or `null` if the sheet is dismissed
@@ -43,32 +49,43 @@ class UnifiedFiltersSheet extends StatelessWidget {
     BuildContext context, {
     required TransactionFilter initialFilter,
     required List<BudgetPeriodOption> budgetOptions,
+    TransactionType? lockedType,
   }) =>
       BottomSheetBase.show<UnifiedFiltersResult>(
         context,
         builder: (context) => UnifiedFiltersSheet(
           initialFilter: initialFilter,
           budgetOptions: budgetOptions,
+          lockedType: lockedType,
         ),
       );
 
   @override
   Widget build(BuildContext context) {
+    final effectiveInitialFilter = lockedType == null
+        ? initialFilter
+        : initialFilter.copyWith(types: {lockedType!});
     return BlocProvider(
       create: (context) {
         final cubit = getIt<UnifiedFiltersCubit>();
         unawaited(
-          cubit.start(filter: initialFilter, budgetOptions: budgetOptions),
+          cubit.start(
+            filter: effectiveInitialFilter,
+            budgetOptions: budgetOptions,
+          ),
         );
         return cubit;
       },
-      child: const UnifiedFiltersSheetBody(),
+      child: UnifiedFiltersSheetBody(lockedType: lockedType),
     );
   }
 }
 
 class UnifiedFiltersSheetBody extends StatelessWidget {
-  const UnifiedFiltersSheetBody({super.key});
+  const UnifiedFiltersSheetBody({this.lockedType, super.key});
+
+  /// Type owned by the enclosing link mode; hides the Tipo section entirely.
+  final TransactionType? lockedType;
 
   @override
   Widget build(BuildContext context) {
@@ -97,10 +114,12 @@ class UnifiedFiltersSheetBody extends StatelessWidget {
                     const SizedBox(height: 16),
                     DateFilterSection(state: state),
                     const SizedBox(height: 16),
-                    const UnifiedFilterDivider(),
-                    const SizedBox(height: 16),
-                    TypeFilterSection(state: state),
-                    const SizedBox(height: 16),
+                    if (lockedType == null) ...[
+                      const UnifiedFilterDivider(),
+                      const SizedBox(height: 16),
+                      TypeFilterSection(state: state),
+                      const SizedBox(height: 16),
+                    ],
                     const UnifiedFilterDivider(),
                     const SizedBox(height: 16),
                     CategoryFilterSection(state: state),

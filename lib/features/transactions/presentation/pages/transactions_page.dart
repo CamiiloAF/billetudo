@@ -22,6 +22,7 @@ import '../../../capture/presentation/utils/start_voice_capture_flow.dart';
 import '../../../capture/presentation/widgets/pending_captures_list_slot.dart';
 import '../../../categories/presentation/utils/category_appearance.dart';
 import '../../domain/entities/budget_period_option.dart';
+import '../../domain/entities/transaction.dart' show TransactionType;
 import '../../domain/entities/transaction_filter.dart';
 import '../cubit/transactions_list_cubit.dart';
 import '../cubit/transactions_list_state.dart';
@@ -277,7 +278,10 @@ class _TransactionsPageState extends State<TransactionsPage>
                               )
                             : null,
                   ),
-                  TransactionsSearchRow(state: state),
+                  TransactionsSearchRow(
+                    state: state,
+                    lockedType: linkMode?.requiredType,
+                  ),
                   // Account chips + optional Period Stepper, wrapped as one
                   // scroll-driven block: it collapses with the FAB (hide on
                   // scroll down, come back on scroll up) instead of staying
@@ -457,9 +461,17 @@ bool _isUnfiltered(TransactionFilter filter) =>
 /// use. `StatefulWidget` only to own the `TextEditingController` that drives
 /// it; the search text itself still lives in [TransactionsListCubit].
 class TransactionsSearchRow extends StatefulWidget {
-  const TransactionsSearchRow({required this.state, super.key});
+  const TransactionsSearchRow({
+    required this.state,
+    this.lockedType,
+    super.key,
+  });
 
   final TransactionsListState state;
+
+  /// The type the enclosing link mode requires, if any. The unified filters
+  /// sheet hides its Tipo section while this is set.
+  final TransactionType? lockedType;
 
   @override
   State<TransactionsSearchRow> createState() => _TransactionsSearchRowState();
@@ -551,7 +563,11 @@ class _TransactionsSearchRowState extends State<TransactionsSearchRow> {
           FiltersButton(
             activeCount: widget.state.filter.activeFilterCount,
             onTap: () => unawaited(
-              openUnifiedFiltersSheet(context, widget.state),
+              openUnifiedFiltersSheet(
+                context,
+                widget.state,
+                lockedType: widget.lockedType,
+              ),
             ),
           ),
         ],
