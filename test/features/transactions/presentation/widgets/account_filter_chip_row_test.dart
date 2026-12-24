@@ -20,33 +20,30 @@ import '../../../categories/presentation/widgets/pump_widget.dart';
 /// adds/removes one account. These tests cover both modes plus the mode
 /// switch itself.
 void main() {
-  AccountWithBalance account(String id, String name) => AccountWithBalance(
-        account: Account(
-          id: id,
-          name: name,
-          type: AccountType.cash,
-          currency: 'COP',
-          initialBalanceMinor: 0,
-          archived: false,
-          sortOrder: 0,
-          createdAt: DateTime(2026),
-          updatedAt: 0,
-        ),
-        balance: AccountBalance.fromBalance(
-          account: Account(
-            id: id,
-            name: name,
-            type: AccountType.cash,
-            currency: 'COP',
-            initialBalanceMinor: 0,
-            archived: false,
-            sortOrder: 0,
-            createdAt: DateTime(2026),
-            updatedAt: 0,
-          ),
-          balanceMinor: 0,
-        ),
-      );
+  AccountWithBalance account(
+    String id,
+    String name, {
+    int balanceMinor = 0,
+  }) {
+    final entity = Account(
+      id: id,
+      name: name,
+      type: AccountType.cash,
+      currency: 'COP',
+      initialBalanceMinor: 0,
+      archived: false,
+      sortOrder: 0,
+      createdAt: DateTime(2026),
+      updatedAt: 0,
+    );
+    return AccountWithBalance(
+      account: entity,
+      balance: AccountBalance.fromBalance(
+        account: entity,
+        balanceMinor: balanceMinor,
+      ),
+    );
+  }
 
   final cash = account('acc-1', 'Efectivo');
   final bank = account('acc-2', 'Nequi');
@@ -392,6 +389,22 @@ void main() {
 
       expect(emissions.last, {cash.account.id});
     });
+  });
+  testWidgets(
+      'cada chip de cuenta muestra su saldo junto al nombre, en la misma fila (#44)',
+      (tester) async {
+    final withBalances = [
+      account('acc-1', 'Efectivo', balanceMinor: 450050),
+      account('acc-2', 'Nequi', balanceMinor: 20000),
+    ];
+    await pumpRow(tester, selected: const {}, rowAccounts: withBalances);
+
+    expect(find.text('Efectivo'), findsOneWidget);
+    expect(find.text(r'$4.500,50'), findsOneWidget);
+    expect(find.text('Nequi'), findsOneWidget);
+    expect(find.text(r'$200'), findsOneWidget);
+    // The balance rides inside the existing pill: no extra row.
+    expect(find.text(r'$4.500,50'), findsOneWidget);
   });
 }
 

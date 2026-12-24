@@ -12,6 +12,7 @@ class FilterChipPill extends StatelessWidget {
     required this.active,
     required this.onTap,
     this.onLongPress,
+    this.secondaryLabel,
     this.leadingIcon,
     this.leadingWidget,
     this.trailingIcon,
@@ -23,6 +24,11 @@ class FilterChipPill extends StatelessWidget {
   final String label;
   final bool active;
   final VoidCallback onTap;
+
+  /// Optional second line inside the pill, e.g. the account's current
+  /// balance in the Movimientos account chips (#44). Kept inside the same
+  /// 44-high pill so restoring the balance costs no extra vertical chrome.
+  final String? secondaryLabel;
 
   /// Secondary gesture, e.g. the account chips' "start multi-selection".
   /// `null` on every other chip.
@@ -73,7 +79,10 @@ class FilterChipPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(22),
         child: Container(
           constraints: const BoxConstraints(minHeight: 44),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          padding: EdgeInsets.symmetric(
+            horizontal: 14,
+            vertical: secondaryLabel == null ? 10 : 7,
+          ),
           alignment: Alignment.center,
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -85,15 +94,33 @@ class FilterChipPill extends StatelessWidget {
                 Icon(leadingIcon, size: 14, color: foreground),
                 const SizedBox(width: 6),
               ],
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  fontSize: active ? 13 : 12,
-                  fontWeight: FontWeight.w700,
-                  color: foreground,
-                ),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      fontSize: active ? 13 : 12,
+                      fontWeight: FontWeight.w700,
+                      color: foreground,
+                    ),
+                  ),
+                  if (secondaryLabel != null)
+                    Text(
+                      secondaryLabel!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                        height: 1.2,
+                        color: foreground,
+                      ),
+                    ),
+                ],
               ),
               if (trailingIcon != null) ...[
                 const SizedBox(width: 6),

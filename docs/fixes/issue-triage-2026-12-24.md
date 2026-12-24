@@ -101,6 +101,33 @@ mantiene `$555,6` y el `NumericKeypad` sigue visible).
   UI se detiene; no se implementa a ciegas contra el `.md`) **44-C, 44-E y 44-B no se
   implementaron**. Quedan pendientes de que Pencil vuelva a responder.
 
+## Tercera tanda — 44-C, 44-E y avance de 44-B (2026-12-24)
+
+Después de que el usuario reiniciara Pencil, el MCP volvió a responder por `execute` (lectura:
+`Get` y `TakeScreenshot`). Se leyeron los frames reales `QBTVl`/`xEqbd`/`E4jMdn`/`Mnc0Q`
+(metas), `jLiDL`/`CrthW`/`p32Jeg`/`IzvtF` (hero) y `XlXA8`/`s8uIq` (Movimientos).
+
+- **44-E — fecha objetivo en Meta (commit `4323c9e8`).** Pencil `xEqbd` dice «$X al mes te
+  lleva a tu meta el 15 de diciembre.»; Flutter decía «Necesitas aportar $X al mes para llegar
+  a tu fecha». Se alinea el copy con fecha formateada por locale (`GoalFormat.dayMonth`) para
+  insuficiente historial y no-pace; l10n es/en y 4 goldens regenerados. El estado proyectado
+  conserva el copy de Pencil («A tu ritmo, llegas en marzo»).
+- **44-C — hero excedido + programados (commit `82f73427`).** `BudgetProgress` gana
+  `scheduledTotalMinor`/`scheduledOverageMinorIfApproved`; con `isOverspent && scheduledMinor>0`
+  el hero mantiene «Excedido por» y añade una `RiskNote` de dos líneas con el total y el exceso
+  si se aprueban los pagos programados. La precedencia `overspent` y el estado de riesgo no
+  cambian. Tests de dominio/hero y goldens nuevos claro/oscuro.
+- **44-B — avance (commit de saldos inline).** Implementado lo que faltaba de forma más
+  acuciante: el saldo de cada cuenta vuelve a verse en su chip de filtro (`Efectivo ·
+  $4.500,50`) con un sublabel dentro del mismo pill de 44 de alto — sin añadir una fila ni
+  resucitar el carrusel retirado. `FilterChipPill` gana `secondaryLabel`; `AccountFilterChipRow`
+  formatea el saldo. Tests del row y 4 goldens regenerados. **Queda pendiente la parte de
+  condensar aún más el chrome y la decisión drawer**: no hay frame aprobado para eso; analizar
+  propuestas con Pencil y aprobar una antes de tocar más layout. No se migró a drawer.
+- **Verificación de la tanda:** `flutter analyze` limpio; suites de goals/home/budgets (1153
+  verdes) y de transactions presentation/capture (1117 verdes) antes del sublabel; tras el
+  sublabel, 61 tests focalizados de goldens/row verdes y analyzer limpio.
+
 ## Resultado
 
 10 issues abiertos. **7 resueltos** se cerraron como completados, **1 se descartó** (duplicado

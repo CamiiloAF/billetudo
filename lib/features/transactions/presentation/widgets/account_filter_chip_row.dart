@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/l10n/gen/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/money_formatter.dart';
 import '../../../accounts/domain/entities/account_with_balance.dart';
 import '../../../accounts/presentation/widgets/account_type_avatar.dart';
 import 'circular_icon_chip.dart';
@@ -182,6 +183,12 @@ class _AccountFilterChipRowState extends State<AccountFilterChipRow> {
         for (final entry in widget.accounts) ...[
           FilterChipPill(
             label: entry.account.name,
+            // Restores the per-account balance that used to live in the
+            // removed balance carousel: visible without adding a row (#44).
+            secondaryLabel: const MoneyFormatter().formatSymbol(
+              entry.balance.balanceMinor,
+              currencyCode: entry.account.currency,
+            ),
             active: _isActive(entry.account.id),
             // `bIg7X`/`rHkkz`: the account chip's icon lives inside its own
             // tinted circle, coloured by account type — not the flat
