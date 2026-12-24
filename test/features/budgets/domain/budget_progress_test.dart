@@ -146,4 +146,42 @@ void main() {
       expect(progress.isScheduledOverspendRisk, isFalse);
     });
   });
+
+  group('scheduledOverageMinorIfApproved (issue #44)', () {
+    test('overspent + scheduled: the projection survives the red state', () {
+      const progress = BudgetProgress(
+        amountMinor: 600000,
+        spentMinor: 700000,
+        scheduledMinor: 300000,
+        daysLeft: 0,
+      );
+      expect(progress.isOverspent, isTrue);
+      expect(progress.isScheduledOverspendRisk, isFalse);
+      expect(progress.scheduledOverageMinor, 0);
+      expect(progress.scheduledTotalMinor, 1000000);
+      expect(progress.scheduledOverageMinorIfApproved, 400000);
+    });
+
+    test('not overspent: the total/overage match the projection', () {
+      const progress = BudgetProgress(
+        amountMinor: 600000,
+        spentMinor: 420000,
+        scheduledMinor: 270000,
+        daysLeft: 18,
+      );
+      expect(progress.scheduledTotalMinor, 690000);
+      expect(progress.scheduledOverageMinorIfApproved, 90000);
+    });
+
+    test('fits after approving: no overage', () {
+      const progress = BudgetProgress(
+        amountMinor: 600000,
+        spentMinor: 300000,
+        scheduledMinor: 100000,
+        daysLeft: 12,
+      );
+      expect(progress.scheduledTotalMinor, 400000);
+      expect(progress.scheduledOverageMinorIfApproved, 0);
+    });
+  });
 }

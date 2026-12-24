@@ -1102,6 +1102,20 @@
       }
     }
   },
+  "homeHeroOverspentProjectionNote": "Con los pagos programados: {total} (excederías por {overage})",
+  "@homeHeroOverspentProjectionNote": {
+    "description": "Hero Note cuando el presupuesto ya está excedido pero quedan pagos programados pendientes: cuánto se gastaría en total aprobándolos y cuánto se excedería.",
+    "placeholders": {
+      "total": {
+        "type": "String",
+        "example": "$1.000.000"
+      },
+      "overage": {
+        "type": "String",
+        "example": "$400.000"
+      }
+    }
+  },
   "homeHeroNoBudgetEverCreatedNote": "Sin presupuesto activo este mes",
   "@homeHeroNoBudgetEverCreatedNote": {
     "description": "Nota del hero cuando el usuario nunca creó un presupuesto."

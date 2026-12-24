@@ -143,6 +143,12 @@ class FeaturedBudgetHero extends StatelessWidget {
       heroState == HomeHeroState.atLimit || _isOverspent;
   bool get _isRisk => heroState == HomeHeroState.scheduledOverspendRisk;
 
+  /// Already really overspent, but there is still scheduled spend pending:
+  /// the full bar leaves no room for an amber segment, so the projection is
+  /// told as a note (same `RiskNote` used by the not-yet-overspent state).
+  bool get _isOverspentWithProjection =>
+      _isOverspent && progress.progress.scheduledMinor > 0;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -286,6 +292,21 @@ class FeaturedBudgetHero extends StatelessWidget {
             text: l10n.homeHeroRiskNote(
               money.formatSymbol(
                 budgetProgress.scheduledOverageMinor,
+                currencyCode: currency,
+              ),
+            ),
+          ),
+        ] else if (_isOverspentWithProjection) ...[
+          const SizedBox(height: 8),
+          RiskNote(
+            maxLines: 2,
+            text: l10n.homeHeroOverspentProjectionNote(
+              money.formatSymbol(
+                budgetProgress.scheduledTotalMinor,
+                currencyCode: currency,
+              ),
+              money.formatSymbol(
+                budgetProgress.scheduledOverageMinorIfApproved,
                 currencyCode: currency,
               ),
             ),

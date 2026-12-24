@@ -348,6 +348,35 @@ void main() {
       );
     });
 
+    testWidgets(
+        'hero: sobregasto real + pagos programados — nota con total y exceso '
+        '($suffix)', (tester) async {
+      final base = buildHomeBudgetProgress(
+        amountMinor: 600000,
+        spentMinor: 700000,
+        daysLeft: 0,
+      );
+      await golden(
+        tester,
+        readyWith(
+          [buildActivity(id: 'tx-1', categoryName: 'Mercado')],
+          budgetProgress: BudgetWithProgress(
+            budget: base.budget,
+            scope: base.scope,
+            window: base.window,
+            progress: const BudgetProgress(
+              amountMinor: 600000,
+              spentMinor: 700000,
+              scheduledMinor: 300000,
+              daysLeft: 0,
+            ),
+          ),
+        ),
+        'hero_overspent_with_scheduled_$suffix',
+        brightness: brightness,
+      );
+    });
+
     // Criterio 10: las 3 variantes de la card de IA que "with data, no
     // session"/"with data, signed in" no cubren — con insight sin cola, con
     // cola (contador "1 de N"), y el insight forzado "crea un presupuesto"

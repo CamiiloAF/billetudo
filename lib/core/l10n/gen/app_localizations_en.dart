@@ -1381,6 +1381,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String homeHeroOverspentProjectionNote(String total, String overage) {
+    return 'With scheduled payments: $total (you\'d be over by $overage)';
+  }
+
+  @override
   String get homeHeroNoBudgetEverCreatedNote => 'No active budget this month';
 
   @override

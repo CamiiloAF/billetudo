@@ -452,6 +452,20 @@
       }
     }
   },
+  "homeHeroOverspentProjectionNote": "With scheduled payments: {total} (you'd be over by {overage})",
+  "@homeHeroOverspentProjectionNote": {
+    "description": "Hero Note when the budget is already overspent but scheduled payments remain: total spend if approved and how far it would exceed.",
+    "placeholders": {
+      "total": {
+        "type": "String",
+        "example": "$1,000,000"
+      },
+      "overage": {
+        "type": "String",
+        "example": "$400,000"
+      }
+    }
+  },
   "homeHeroNoBudgetEverCreatedNote": "No active budget this month",
   "@homeHeroNoBudgetEverCreatedNote": {
     "description": "Hero note when the user has never created a budget."

@@ -2450,6 +2450,12 @@ abstract class AppLocalizations {
   /// **'Podría exceder por {amount}'**
   String homeHeroRiskNote(String amount);
 
+  /// Hero Note cuando el presupuesto ya está excedido pero quedan pagos programados pendientes: cuánto se gastaría en total aprobándolos y cuánto se excedería.
+  ///
+  /// In es, this message translates to:
+  /// **'Con los pagos programados: {total} (excederías por {overage})'**
+  String homeHeroOverspentProjectionNote(String total, String overage);
+
   /// Nota del hero cuando el usuario nunca creó un presupuesto.
   ///
   /// In es, this message translates to:

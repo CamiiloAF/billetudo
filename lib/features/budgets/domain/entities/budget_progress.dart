@@ -86,6 +86,21 @@ class BudgetProgress extends Equatable {
   int get scheduledOverageMinor =>
       isScheduledOverspendRisk ? spentMinor + scheduledMinor - amountMinor : 0;
 
+  /// Total spend if every pending scheduled occurrence in the window were
+  /// approved: real spend plus the projection. Informative in any state — in
+  /// particular it answers "how high would this go" when the budget is
+  /// already overspent, where [scheduledOverageMinor] is deliberately 0.
+  int get scheduledTotalMinor => spentMinor + scheduledMinor;
+
+  /// How far [scheduledTotalMinor] would exceed the budget, or `0` when it
+  /// still fits. Unlike [scheduledOverageMinor] this is not limited to the
+  /// not-yet-overspent risk state: it also feeds the overspent hero's
+  /// "with scheduled payments" note.
+  int get scheduledOverageMinorIfApproved {
+    final overage = scheduledTotalMinor - amountMinor;
+    return overage > 0 ? overage : 0;
+  }
+
   /// [committedFraction] as a whole percentage, for the "llega a Y% si se
   /// ejecuta" caption (HU-12).
   int get committedPercent => (committedFraction * 100).round();

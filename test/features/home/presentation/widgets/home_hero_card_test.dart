@@ -168,6 +168,56 @@ void main() {
     });
 
     testWidgets(
+        'sobregasto real con pagos programados: conserva "Excedido por" y '
+        'agrega la nota con el total y el exceso proyectados (#44)',
+        (tester) async {
+      final base = buildHomeBudgetProgress(
+        amountMinor: 600000,
+        spentMinor: 700000,
+      );
+      final budgetProgress = BudgetWithProgress(
+        budget: base.budget,
+        scope: base.scope,
+        window: base.window,
+        progress: const BudgetProgressFixture(
+          amountMinor: 600000,
+          spentMinor: 700000,
+          scheduledMinor: 300000,
+        ),
+      );
+      await tester.pumpHomeWidget(
+        hero(
+          spendingWith(700000),
+          heroState: HomeHeroState.overspent,
+          budgetProgress: budgetProgress,
+        ),
+      );
+
+      expect(find.text('Excedido por'), findsOneWidget);
+      expect(find.byType(RiskNote), findsOneWidget);
+      // spent $7.000 + scheduled $3.000 = $10.000; overage $4.000.
+      expect(find.textContaining(r'$10.000'), findsOneWidget);
+      expect(find.textContaining(r'excederías por $4.000'), findsOneWidget);
+    });
+
+    testWidgets('sobregasto real sin pagos programados no agrega RiskNote',
+        (tester) async {
+      final budgetProgress = buildHomeBudgetProgress(
+        amountMinor: 600000,
+        spentMinor: 700000,
+      );
+      await tester.pumpHomeWidget(
+        hero(
+          spendingWith(700000),
+          heroState: HomeHeroState.overspent,
+          budgetProgress: budgetProgress,
+        ),
+      );
+
+      expect(find.byType(RiskNote), findsNothing);
+    });
+
+    testWidgets(
         'criterio 7: un monto de más de ~10 glifos reduce a 26px/800 en vez '
         'de desbordar el track', (tester) async {
       final budgetProgress = buildHomeBudgetProgress(

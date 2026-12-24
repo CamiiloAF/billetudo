@@ -1383,6 +1383,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String homeHeroOverspentProjectionNote(String total, String overage) {
+    return 'Con los pagos programados: $total (excederías por $overage)';
+  }
+
+  @override
   String get homeHeroNoBudgetEverCreatedNote =>
       'Sin presupuesto activo este mes';
 
