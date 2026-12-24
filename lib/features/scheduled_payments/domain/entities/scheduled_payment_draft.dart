@@ -170,7 +170,11 @@ class ScheduledPaymentDraft extends Equatable {
       );
     }
 
-    final endDate = this.endDate;
+    // A `once` template ends on its single payment date: any stale endDate
+    // (e.g. left from changing frequency after picking "Termina") is neither
+    // validated nor persisted. Only a repeating template can end early.
+    final endDate =
+        frequency == ScheduledPaymentFrequency.once ? null : this.endDate;
     if (endDate != null && endDate.isBefore(nextDate)) {
       return const Left(
         ValidationFailure(

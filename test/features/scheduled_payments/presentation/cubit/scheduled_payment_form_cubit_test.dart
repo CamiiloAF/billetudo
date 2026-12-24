@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:billetudo/core/error/result.dart';
 import 'package:billetudo/core/notifications/domain/usecases/ensure_notification_permission.dart';
+import 'package:billetudo/core/utils/money_formatter.dart';
 import 'package:billetudo/features/accounts/domain/entities/account.dart';
 import 'package:billetudo/features/accounts/domain/entities/account_balance.dart';
 import 'package:billetudo/features/accounts/domain/entities/account_with_balance.dart';
@@ -749,6 +750,80 @@ void main() {
           .single as ScheduledPaymentDraft;
       expect(draft.reminderLeadDays, 7);
       await cubit.close();
+    });
+  });
+
+  group('issue #17: pago único no conserva una fecha de fin oculta', () {
+    test('pasar de mensual a único limpia endDate y su error', () async {
+      final cubit = build();
+      await cubit.load(null);
+      cubit.endDateChanged(DateTime(2020, 1, 1));
+      cubit.frequencyChanged(ScheduledPaymentFrequency.once);
+
+      expect(cubit.state.frequency, ScheduledPaymentFrequency.once);
+      expect(cubit.state.endDate, isNull);
+      await cubit.close();
+    });
+
+    test('el submit mensual→único guarda con endDate nulo', () async {
+      when(() => watchAccounts()).thenAnswer(
+        (_) => Stream.value(
+          Right(<AccountWithBalance>[_accountWithBalance(id: 'acc-1')]),
+        ),
+      );
+      when(() => createScheduledPayment(any()))
+          .thenAnswer((_) async => Right(buildScheduledPayment()));
+      when(() => setScheduledPaymentTags(any(), any()))
+          .thenAnswer((_) async => const Right(unit));
+      final cubit = build();
+      await cubit.load(null);
+      cubit
+        ..categorySelected('cat-1', CategoryKind.expense, 'Arriendo')
+        ..amountTextChanged('100')
+        ..endDateChanged(DateTime(2020, 1, 1))
+        ..frequencyChanged(ScheduledPaymentFrequency.once);
+      await cubit.submit();
+
+      expect(cubit.state.status, ScheduledPaymentFormStatus.saved);
+      final draft = verify(() => createScheduledPayment(captureAny()))
+          .captured
+          .single as ScheduledPaymentDraft;
+      expect(draft.frequency, ScheduledPaymentFrequency.once);
+      expect(draft.endDate, isNull);
+      await cubit.close();
+    });
+  });
+
+  group('issue #44: centavos de COP en el monto del formulario', () {
+    test('amountChanged conserva 555,60 en amountText (no lo redondea a 556)',
+        () async {
+      final cubit = build();
+      cubit.amountChanged(55560);
+
+      expect(
+        MoneyFormatter.parseMinor(cubit.state.amountText),
+        55560,
+        reason:
+            'el estado debe devolver el mismo monto en centavos que reportó '
+            'el teclado; si no, el field se resetea y colapsa al teclear tras '
+            'la coma',
+      );
+      expect(cubit.state.amountText, '555,60');
+      await cubit.close();
+    });
+
+    test('loadFromBridge conserva los centavos del monto original', () {
+      final cubit = build();
+      cubit.loadFromBridge(
+        accountId: 'acc-1',
+        accountName: 'Cuenta',
+        amountMinor: 55560,
+        currency: 'COP',
+        type: ScheduledPaymentType.expense,
+        nextDate: DateTime(2027, 1, 10),
+      );
+
+      expect(MoneyFormatter.parseMinor(cubit.state.amountText), 55560);
     });
   });
 }

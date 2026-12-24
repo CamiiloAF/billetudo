@@ -109,9 +109,9 @@ class ScheduledPaymentFormCubit extends Cubit<ScheduledPaymentFormState> {
                     ? CategoryKind.expense
                     : CategoryKind.income),
             categoryName: detail.categoryName,
-            amountText: const MoneyFormatter().formatAmount(
+            amountText: _amountTextFor(
               payment.amountMinor,
-              decimalDigits: MoneyFormatter.currencyDecimals(payment.currency),
+              payment.currency,
             ),
             currency: payment.currency,
             type: payment.type,
@@ -208,10 +208,7 @@ class ScheduledPaymentFormCubit extends Cubit<ScheduledPaymentFormState> {
         categoryId: categoryId,
         categoryKind: categoryKind,
         categoryName: categoryName,
-        amountText: const MoneyFormatter().formatAmount(
-          amountMinor,
-          decimalDigits: MoneyFormatter.currencyDecimals(currency),
-        ),
+        amountText: _amountTextFor(amountMinor, currency),
         currency: currency,
         type: type,
         note: note ?? '',
@@ -260,12 +257,21 @@ class ScheduledPaymentFormCubit extends Cubit<ScheduledPaymentFormState> {
   /// field (`ScheduledPaymentEditableAmountField`, shared with the
   /// confirmation sheet), which reports whole cents instead of raw text.
   void amountChanged(int amountMinor) => emit(
-        state.copyWith(
-          amountText: const MoneyFormatter().formatAmount(
-            amountMinor,
-            decimalDigits: MoneyFormatter.currencyDecimals(state.currency),
-          ),
-        ),
+        state.copyWith(amountText: _amountTextFor(amountMinor, state.currency)),
+      );
+
+  /// Formats the amount state without dropping cents the keypad just entered.
+  ///
+  /// The state keeps the amount as text, and the form round-trips the keypad's
+  /// integer through it. `currencyDecimals` is display-only for COP (0), so
+  /// using it here rounded 555,6 to 556 on the first decimal digit: the field
+  /// saw a different amount on rebuild and collapsed the keypad. `displayDecimals`
+  /// keeps the currency's convention for whole amounts while preserving any
+  /// real cents.
+  static String _amountTextFor(int amountMinor, String currency) =>
+      const MoneyFormatter().formatAmount(
+        amountMinor,
+        decimalDigits: MoneyFormatter.displayDecimals(amountMinor, currency),
       );
 
   void currencyChanged(String value) => emit(state.copyWith(currency: value));
@@ -277,6 +283,10 @@ class ScheduledPaymentFormCubit extends Cubit<ScheduledPaymentFormState> {
           frequency: frequency,
           interval:
               frequency == ScheduledPaymentFrequency.once ? 1 : state.interval,
+          // `once` has no end date: a previously chosen "Termina" is irrelevant
+          // and must not stay hidden in state, where it would fail validation
+          // on save without a visible field to show the error.
+          clearEndDate: frequency == ScheduledPaymentFrequency.once,
         ),
       );
 

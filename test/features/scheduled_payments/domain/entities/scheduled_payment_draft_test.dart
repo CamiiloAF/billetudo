@@ -93,6 +93,17 @@ void main() {
       );
     });
 
+    test('un pago único ignora endDate anterior y lo normaliza a null (#17)',
+        () {
+      final result = buildExpenseDraft(
+        frequency: ScheduledPaymentFrequency.once,
+        endDate: DateTime(2026, 7, 1),
+      ).validated();
+
+      expect(result.isRight(), isTrue);
+      expect(result.getRight().toNullable()!.endDate, isNull);
+    });
+
     group('HU-16: exclusividad debtId/goalId', () {
       test('rechaza un draft que trae debtId y goalId a la vez', () {
         final result = buildExpenseDraft(
