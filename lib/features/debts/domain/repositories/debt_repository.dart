@@ -8,6 +8,7 @@ import '../entities/debt_detail.dart';
 import '../entities/debt_draft.dart';
 import '../entities/debt_entry.dart';
 import '../entities/debt_entry_draft.dart';
+import '../entities/debt_opening_movement_candidate.dart';
 import '../entities/debts_summary.dart';
 
 /// Contract the Deudas feature depends on. Implemented in `data/` over Drift
@@ -38,6 +39,19 @@ abstract class DebtRepository {
   /// the date interest was last accrued to.
   FutureResult<DebtAccrualContext> getAccrualContext(String debtId);
 
+  /// One-shot read of an already-registered movement the user picked to become
+  /// a new debt's opening record (registro inicial). `NotFoundFailure` when the
+  /// transaction does not exist or is trashed (`deletedAt`) / tombstoned — the
+  /// same aliveness contract [getDebt] follows.
+  ///
+  /// It does **not** decide eligibility: whether this movement may open a given
+  /// debt is `DebtOpeningLinkRules`' single call. A movement already linked to
+  /// a debt or a goal is still returned, so the rule can reject it with an
+  /// actionable message instead of a generic "not found".
+  FutureResult<DebtOpeningMovementCandidate> getOpeningMovementCandidate(
+    String transactionId,
+  );
+
   /// Creates a debt (HU-01). The draft must already be `validated()`.
   FutureResult<Debt> createDebt(DebtDraft draft);
 
@@ -52,6 +66,35 @@ abstract class DebtRepository {
     required DebtDraft draft,
     required String accountId,
     required DateTime date,
+  });
+
+  /// "Vincular un movimiento ya registrado": creates a debt whose opening
+  /// record is an **existing** `Transaction` the user had already recorded,
+  /// atomically.
+  ///
+  /// The difference with [createDebtWithOpeningMovement] is that no movement is
+  /// inserted and no account is moved: the money was already accounted for. The
+  /// debt is stored with `principalMinor == 0` and
+  /// `initialTransactionId == transactionId`; the linked movement gains only
+  /// its `debtId` (plus `updatedAt`) — its amount, currency, category, note and
+  /// `countsInBudget` are left intact. That amount is therefore the debt's
+  /// opening figure, counted once by `DebtBalanceCalculator`.
+  ///
+  /// [draft] must already be `validated()` and must not carry an `id`. Its typed
+  /// `principalMinor` is neither persisted nor compared against the movement:
+  /// the repository forces the stored principal to 0, the movement's amount
+  /// wins.
+  ///
+  /// The movement is claimed with a guard (`debtId IS NULL`, alive, same
+  /// type/currency/amount/day the rules approved) **inside** the same Drift
+  /// transaction that inserts the debt. When that guard no longer holds —
+  /// another writer linked or trashed it after the eligibility read — nothing is
+  /// written at all (the debt insert is rolled back) and this returns a
+  /// `ValidationFailure`, never a `DatabaseFailure`: losing the race is an
+  /// expected flow with an actionable message, not a crash.
+  FutureResult<Debt> createDebtWithLinkedMovement({
+    required DebtDraft draft,
+    required String transactionId,
   });
 
   /// Item 2b: keeps a debt's linked opening movement in sync when its opening

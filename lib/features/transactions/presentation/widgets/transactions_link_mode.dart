@@ -22,6 +22,8 @@ class TransactionsLinkMode {
     required this.onLinkTransaction,
     this.requiredType,
     this.notBefore,
+    this.requiredCurrency,
+    this.emptyMessage,
   });
 
   /// Already localized banner title, e.g. "Enlazar a Crédito vehicular" or
@@ -49,13 +51,32 @@ class TransactionsLinkMode {
   /// exist yet. `null` means no lower bound (Metas imposes none).
   final DateTime? notBefore;
 
+  /// Restricts link mode to movements in this ISO-4217 code. `null` keeps the
+  /// pre-existing behaviour (Deudas HU-02 and Metas HU-03 link by type/date
+  /// only); the new-debt opening-record picker sets it because the debt's
+  /// opening figure is the movement's amount, so a different currency would
+  /// make the debt's numbers meaningless.
+  final String? requiredCurrency;
+
+  /// Already localized empty-state message for link mode, replacing the
+  /// ordinary "no movements yet" copy when the filters leave nothing to link.
+  /// `null` keeps the list's own empty state (Deudas HU-02 and Metas HU-03).
+  final String? emptyMessage;
+
   /// Whether [transaction] is eligible to be linked: it must match
   /// [requiredType] (when set), not already carry a debt or a goal (#4 — a
   /// movement already attributed to one must not be re-linked to another),
-  /// and not predate [notBefore] (compared by calendar day, so a same-day
-  /// movement with an earlier time still qualifies).
+  /// not predate [notBefore] (compared by calendar day, so a same-day
+  /// movement with an earlier time still qualifies), and — when
+  /// [requiredCurrency] is set — be in that currency (case-insensitive, since
+  /// the stored code is only length-checked by the schema).
   bool accepts(Transaction transaction) {
     if (requiredType != null && transaction.type != requiredType) {
+      return false;
+    }
+    final currency = requiredCurrency;
+    if (currency != null &&
+        transaction.currency.toUpperCase() != currency.toUpperCase()) {
       return false;
     }
     // #4: a movement already attributed to a debt or a goal is not

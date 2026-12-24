@@ -1905,6 +1905,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get debtLinkError => 'We couldn\'t link the movement. Try again.';
 
   @override
+  String debtOpeningLinkBannerTitle(String debt) {
+    return 'Link the opening record of $debt';
+  }
+
+  @override
+  String get debtOpeningLinkBannerTitleNoName => 'Link the opening record';
+
+  @override
+  String get debtOpeningLinkBannerBody =>
+      'Choose the movement you already recorded: it will be this debt\'s opening record, at its amount, without creating a new movement.';
+
+  @override
+  String get debtOpeningLinkError =>
+      'We couldn\'t link that movement. Choose another one or try again.';
+
+  @override
+  String get debtOpeningLinkEmptyMessage => 'No movements you can link yet';
+
+  @override
+  String get debtOpeningChange => 'Change';
+
+  @override
+  String get debtOpeningLinkedMovementFallback => 'Movement';
+
+  @override
+  String get debtOpeningRemoveLink => 'Remove link';
+
+  @override
+  String debtOpeningLinkedSubtitle(String date, String category) {
+    return '$date · $category';
+  }
+
+  @override
+  String debtOpeningLinkedSubtitleSolo(String date) {
+    return '$date';
+  }
+
+  @override
   String get debtInitialRegistroTitle =>
       'Create an initial record for this debt?';
 

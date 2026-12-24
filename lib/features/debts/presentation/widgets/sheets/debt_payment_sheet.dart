@@ -29,6 +29,7 @@ import '../../utils/debt_format.dart';
 import '../debt_amount_hero_field.dart';
 import '../debt_cash_switch.dart';
 import '../debt_form_field.dart';
+import '../debt_link_existing_button.dart';
 import 'debt_account_picker_sheet.dart';
 
 /// Registrar abono (`xbsY3` Sí / `V6Z9ln` No / `olYUm` link, HU-02): the amount
@@ -494,39 +495,6 @@ class DebtSelectedAccountRow extends StatelessWidget {
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// The "¿Ya lo registraste? Enlaza un movimiento" link (`olYUm`): a `link-2`
-/// glyph + the prompt in `$primary-on-soft`, jumping into Movimientos link
-/// mode to attribute an existing movement instead of creating a new one.
-class DebtLinkExistingButton extends StatelessWidget {
-  const DebtLinkExistingButton({required this.onTap, super.key});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context);
-    return TextButton.icon(
-      onPressed: onTap,
-      style: TextButton.styleFrom(
-        foregroundColor: colors.primaryOnSoft,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        minimumSize: const Size(0, 40),
-      ),
-      icon: Icon(LucideIcons.link2, size: 15, color: colors.primaryOnSoft),
-      label: Text(
-        l10n.debtPaymentLinkExisting,
-        style: theme.textTheme.labelLarge?.copyWith(
-          fontSize: 13,
-          fontWeight: FontWeight.w600,
-          color: colors.primaryOnSoft,
         ),
       ),
     );

@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 import '../../../../core/error/result.dart';
 import '../../../accounts/domain/entities/account_with_balance.dart';
 import '../../domain/entities/debt.dart';
+import 'debt_opening_link_selection.dart';
 
 /// The lifecycle of the crear/editar deuda form (`dUryC`).
 enum DebtFormStatus { loading, ready, saving, saved, deleted, failure }
@@ -62,6 +63,8 @@ class DebtFormState extends Equatable {
     this.initialTransactionId,
     this.openingBaselineMinor = 0,
     this.hasNonOpeningMovements = false,
+    this.linkedOpeningMovement,
+    this.amountBeforeLinkMinor,
     this.prompt,
     this.failedField,
     this.failure,
@@ -122,6 +125,17 @@ class DebtFormState extends Equatable {
   /// creating (irrelevant) or for a debt whose only history is its opening.
   final bool hasNonOpeningMovements;
 
+  /// The already-registered movement the user attached as this new debt's
+  /// opening record (create only), or `null`. When set, the opening figure is
+  /// this movement's amount and the CTA creates the debt linking it instead of
+  /// offering the registro-inicial sheet.
+  final DebtOpeningLinkSelection? linkedOpeningMovement;
+
+  /// The opening figure the user had typed before attaching
+  /// [linkedOpeningMovement], kept so removing the link restores it instead of
+  /// leaving the movement's amount behind.
+  final int? amountBeforeLinkMinor;
+
   /// A sheet the page must open next (item 2 / 2b), or `null`.
   final DebtFormPrompt? prompt;
 
@@ -133,6 +147,35 @@ class DebtFormState extends Equatable {
   bool get isEditing => id != null;
   bool get isSaving => status == DebtFormStatus.saving;
   bool get hasInitialMovement => initialTransactionId != null;
+
+  /// Whether the new debt's opening record is an attached existing movement
+  /// (create only). The form swaps the editable opening figure for the linked
+  /// movement's summary and the CTA skips the registro-inicial sheet.
+  bool get hasLinkedOpeningMovement => linkedOpeningMovement != null;
+
+  /// The visible label of [linkedOpeningMovement]: its note, else its category
+  /// name. `null` when it has neither, so the form supplies the localized
+  /// "Movimiento" fallback — keeping l10n out of the state.
+  ///
+  /// The band's subtitle is composed by the page: the movement date through
+  /// `DebtFormat.dateLong` (with year, per frame `T0kMm`), plus its category
+  /// name — via `debtOpeningLinkedSubtitle` — when the note is what labels the
+  /// row (so the category does not repeat as the title).
+  String? get linkedOpeningMovementTitle {
+    final linked = linkedOpeningMovement;
+    if (linked == null) {
+      return null;
+    }
+    final note = linked.note;
+    if (note != null && note.isNotEmpty) {
+      return note;
+    }
+    final categoryName = linked.categoryName;
+    if (categoryName != null && categoryName.isNotEmpty) {
+      return categoryName;
+    }
+    return null;
+  }
 
   DebtFormState copyWith({
     DebtFormStatus? status,
@@ -152,6 +195,8 @@ class DebtFormState extends Equatable {
     String? Function()? initialTransactionId,
     int? openingBaselineMinor,
     bool? hasNonOpeningMovements,
+    DebtOpeningLinkSelection? Function()? linkedOpeningMovement,
+    int? Function()? amountBeforeLinkMinor,
     DebtFormPrompt? Function()? prompt,
     String? Function()? failedField,
     Failure? Function()? failure,
@@ -177,6 +222,12 @@ class DebtFormState extends Equatable {
         openingBaselineMinor: openingBaselineMinor ?? this.openingBaselineMinor,
         hasNonOpeningMovements:
             hasNonOpeningMovements ?? this.hasNonOpeningMovements,
+        linkedOpeningMovement: linkedOpeningMovement == null
+            ? this.linkedOpeningMovement
+            : linkedOpeningMovement(),
+        amountBeforeLinkMinor: amountBeforeLinkMinor == null
+            ? this.amountBeforeLinkMinor
+            : amountBeforeLinkMinor(),
         prompt: prompt == null ? this.prompt : prompt(),
         failedField: failedField == null ? this.failedField : failedField(),
         failure: failure == null ? this.failure : failure(),
@@ -201,6 +252,8 @@ class DebtFormState extends Equatable {
         initialTransactionId,
         openingBaselineMinor,
         hasNonOpeningMovements,
+        linkedOpeningMovement,
+        amountBeforeLinkMinor,
         prompt,
         failedField,
         failure,

@@ -3,10 +3,12 @@ import 'dart:async';
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/forms/keyboard.dart';
 import '../../../../core/l10n/gen/app_localizations.dart';
+import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/money_input_formatter.dart';
@@ -17,12 +19,16 @@ import '../../../accounts/presentation/utils/show_account_gate_if_needed.dart';
 import '../../../accounts/presentation/widgets/account_gate_copy.dart';
 import '../../domain/entities/debt.dart';
 import '../../domain/entities/debt_draft.dart';
+import '../../domain/services/debt_opening_link_rules.dart';
 import '../cubit/debt_form_cubit.dart';
 import '../cubit/debt_form_state.dart';
+import '../cubit/debt_opening_link_selection.dart';
 import '../utils/debt_format.dart';
 import '../widgets/debt_amount_hero_field.dart';
 import '../widgets/debt_direction_toggle.dart';
 import '../widgets/debt_form_field.dart';
+import '../widgets/debt_link_existing_button.dart';
+import '../widgets/debt_opening_linked_movement_band.dart';
 import '../widgets/sheets/confirm_delete_debt_sheet.dart';
 import '../widgets/sheets/debt_account_picker_sheet.dart';
 import '../widgets/sheets/debt_currency_picker_sheet.dart';
@@ -45,8 +51,27 @@ class DebtFormPage extends StatelessWidget {
     return BlocConsumer<DebtFormCubit, DebtFormState>(
       listenWhen: (previous, current) =>
           previous.status != current.status ||
-          previous.prompt != current.prompt,
+          previous.prompt != current.prompt ||
+          previous.failure != current.failure,
       listener: (context, state) {
+        // A failed create-with-link has no inline field to point at (the
+        // movement picker is already gone), so it surfaces as a snackbar.
+        // Keyed on the failure instance — the same pattern
+        // `ScheduledPaymentFormPage` uses — so a rebuild that keeps the same
+        // failure never repeats it.
+        final failure = state.failure;
+        if (failure != null &&
+            state.failedField == DebtOpeningLinkRules.fieldTransactionId) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(
+                  AppLocalizations.of(context).debtOpeningLinkError,
+                ),
+              ),
+            );
+        }
         // A pending prompt (item 2 / 2b) takes precedence: open its sheet.
         if (state.prompt != null) {
           unawaited(_handlePrompt(context, state));
@@ -244,6 +269,11 @@ class _DebtFormBodyState extends State<DebtFormBody> {
     final colors = context.colors;
     final cubit = context.read<DebtFormCubit>();
     final dueDate = state.dueDate;
+    final linked = state.linkedOpeningMovement;
+    final linkedTitle = linked == null
+        ? null
+        : state.linkedOpeningMovementTitle ??
+            l10n.debtOpeningLinkedMovementFallback;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
@@ -278,15 +308,26 @@ class _DebtFormBodyState extends State<DebtFormBody> {
           ),
         ],
         const SizedBox(height: 14),
-        // Amount héroe (opening balance) + currency pill.
+        // Amount héroe (opening balance) + currency pill. With an attached
+        // movement it becomes read-only and shows that movement's amount: the
+        // hero is re-keyed per movement/amount so its one-time seed always
+        // matches, and removing the link brings back the editable, typed
+        // figure under the original key.
         DebtAmountHeroField(
-          key: ValueKey('opening-${state.id ?? 'new'}'),
+          key: linked == null
+              ? ValueKey('opening-${state.id ?? 'new'}')
+              : ValueKey(
+                  'opening-linked-${linked.transactionId}-'
+                  '${linked.amountMinor}',
+                ),
           fieldKey: const ValueKey('debt-amount-opening'),
           label: l10n.debtFormOpeningBalanceLabel,
           currency: state.currency,
           initialAmountMinor: state.amountMinor,
+          readOnly: linked != null,
           onChanged: cubit.amountChanged,
-          errorText: state.failedField == DebtDraft.fieldPrincipalMinor
+          errorText: linked == null &&
+                  state.failedField == DebtDraft.fieldPrincipalMinor
               ? l10n.debtFormErrorAmountZero
               : null,
           boxed: true,
@@ -294,11 +335,43 @@ class _DebtFormBodyState extends State<DebtFormBody> {
             state.currency,
             _currencyName(l10n, state.currency),
           ),
-          onTapCurrency: () => _pickCurrency(context, cubit, state.currency),
-          focusNode: _openingFocus,
-          textInputAction: TextInputAction.next,
-          onSubmitted: _nameFocus.requestFocus,
+          // The linked movement fixes the currency (its amount IS the opening
+          // figure), so the pill keeps showing it but loses its chevron and no
+          // longer opens the picker.
+          onTapCurrency: linked != null
+              ? null
+              : () => _pickCurrency(context, cubit, state.currency),
+          focusNode: linked != null ? null : _openingFocus,
+          textInputAction: linked != null ? null : TextInputAction.next,
+          onSubmitted: linked != null ? null : _nameFocus.requestFocus,
         ),
+        if (!state.isEditing) ...[
+          const SizedBox(height: 6),
+          // Create-only opening record: the "link an existing movement" row
+          // (`GgyW7`) or, once linked, the movement's band (`J3kpGS`). The two
+          // never coexist, and editing never shows either — an existing debt
+          // already owns its opening record.
+          if (linked == null)
+            DebtLinkExistingButton(
+              onTap: () => unawaited(_openOpeningLinkPicker(context)),
+              // On `$background`, `$primary-on-soft` falls under AA; the form
+              // row uses the strong variant, the taller 46px target and the
+              // frame's 16/14 glyph/label sizes.
+              foregroundColor: colors.primaryOnSoftStrong,
+              iconSize: 16,
+              fontSize: 14,
+              minimumHeight: 46,
+              horizontalPadding: 14,
+              verticalPadding: 12,
+            )
+          else
+            DebtOpeningLinkedMovementBand(
+              title: linkedTitle!,
+              subtitle: _linkedMovementSubtitle(context, linked),
+              onChange: () => unawaited(_openOpeningLinkPicker(context)),
+              onRemove: cubit.clearOpeningMovement,
+            ),
+        ],
         const SizedBox(height: 14),
         // Nombre.
         DebtFormField.text(
@@ -380,6 +453,46 @@ class _DebtFormBodyState extends State<DebtFormBody> {
         ],
       ],
     );
+  }
+
+  /// The band's subtitle: the movement's date (with year, as the approved
+  /// frame `T0kMm` shows), plus its category when the note is what labels the
+  /// row. When there is no note the title already falls back to the category,
+  /// so adding it here would only repeat it.
+  String _linkedMovementSubtitle(
+    BuildContext context,
+    DebtOpeningLinkSelection linked,
+  ) {
+    final date = DebtFormat.dateLong(context, linked.date);
+    final l10n = AppLocalizations.of(context);
+    final note = linked.note;
+    final category = linked.categoryName;
+    final titledByNote = note != null && note.isNotEmpty;
+    if (titledByNote && category != null && category.isNotEmpty) {
+      return l10n.debtOpeningLinkedSubtitle(date, category);
+    }
+    return l10n.debtOpeningLinkedSubtitleSolo(date);
+  }
+
+  /// Pushes the opening-movement picker (`/deudas/enlazar-registro`) with the
+  /// form's live context. A returned selection is attached to the cubit; a
+  /// cancelled picker (`null`) leaves the form exactly as it was.
+  Future<void> _openOpeningLinkPicker(BuildContext context) async {
+    final cubit = context.read<DebtFormCubit>();
+    // Same reason as the selector sheets: drop the keyboard so the pushed
+    // route never inherits focus.
+    await dismissSystemKeyboard(context);
+    if (!context.mounted) {
+      return;
+    }
+    final selection = await context.push<DebtOpeningLinkSelection>(
+      AppRoutes.debtOpeningLink,
+      extra: cubit.openingLinkDraft,
+    );
+    if (selection == null || !context.mounted) {
+      return;
+    }
+    cubit.attachOpeningMovement(selection);
   }
 
   static String _currencyName(AppLocalizations l10n, String code) =>

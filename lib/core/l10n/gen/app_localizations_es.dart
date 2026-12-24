@@ -1910,6 +1910,45 @@ class AppLocalizationsEs extends AppLocalizations {
       'No pudimos enlazar el movimiento. Intenta de nuevo.';
 
   @override
+  String debtOpeningLinkBannerTitle(String debt) {
+    return 'Enlazar el registro inicial de $debt';
+  }
+
+  @override
+  String get debtOpeningLinkBannerTitleNoName => 'Enlazar el registro inicial';
+
+  @override
+  String get debtOpeningLinkBannerBody =>
+      'Elige el movimiento que ya registraste: será el registro inicial de esta deuda, por su monto, sin crear un movimiento nuevo.';
+
+  @override
+  String get debtOpeningLinkError =>
+      'No pudimos enlazar ese movimiento. Elige otro o intenta de nuevo.';
+
+  @override
+  String get debtOpeningLinkEmptyMessage =>
+      'No hay movimientos que puedas enlazar todavía';
+
+  @override
+  String get debtOpeningChange => 'Cambiar';
+
+  @override
+  String get debtOpeningLinkedMovementFallback => 'Movimiento';
+
+  @override
+  String get debtOpeningRemoveLink => 'Quitar enlace';
+
+  @override
+  String debtOpeningLinkedSubtitle(String date, String category) {
+    return '$date · $category';
+  }
+
+  @override
+  String debtOpeningLinkedSubtitleSolo(String date) {
+    return '$date';
+  }
+
+  @override
   String get debtInitialRegistroTitle =>
       '¿Quieres crear un registro inicial para esta deuda?';
 

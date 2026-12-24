@@ -36,6 +36,7 @@ import 'package:billetudo/features/debts/presentation/widgets/debt_card.dart';
 import 'package:billetudo/features/debts/presentation/widgets/debt_cash_switch.dart';
 import 'package:billetudo/features/debts/presentation/widgets/debt_form_field.dart';
 import 'package:billetudo/features/debts/presentation/widgets/debt_ledger_row.dart';
+import 'package:billetudo/features/debts/presentation/widgets/debt_link_existing_button.dart';
 import 'package:billetudo/features/debts/presentation/widgets/sheets/debt_payment_sheet.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';

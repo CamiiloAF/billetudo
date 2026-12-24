@@ -751,6 +751,59 @@
   "debtLinkBannerTitle": "Link to {debt}",
   "debtLinkBannerBody": "Choose a movement you already recorded; we attribute it to this debt instead of creating a new one.",
   "debtLinkError": "We couldn't link the movement. Try again.",
+  "debtOpeningLinkBannerTitle": "Link the opening record of {debt}",
+  "@debtOpeningLinkBannerTitle": {
+    "placeholders": {
+      "debt": {
+        "type": "String"
+      }
+    }
+  },
+  "debtOpeningLinkBannerTitleNoName": "Link the opening record",
+  "@debtOpeningLinkBannerTitleNoName": {
+    "description": "Title of the movement picker that will become a new debt's opening record, when the user has not named the debt yet (the name is optional and the picker opens before that field)."
+  },
+  "debtOpeningLinkBannerBody": "Choose the movement you already recorded: it will be this debt's opening record, at its amount, without creating a new movement.",
+  "@debtOpeningLinkBannerBody": {},
+  "debtOpeningLinkError": "We couldn't link that movement. Choose another one or try again.",
+  "@debtOpeningLinkError": {},
+  "debtOpeningLinkEmptyMessage": "No movements you can link yet",
+  "@debtOpeningLinkEmptyMessage": {
+    "description": "Empty-state message of the new debt's opening-record picker, when no movement meets the linking conditions."
+  },
+  "debtOpeningChange": "Change",
+  "@debtOpeningChange": {
+    "description": "Action of the band that shows the movement linked as a new debt's opening record: reopens the picker to change that movement."
+  },
+  "debtOpeningLinkedMovementFallback": "Movement",
+  "@debtOpeningLinkedMovementFallback": {
+    "description": "Title of the band that shows the movement linked as a new debt's opening record, when that movement has neither a note nor a category."
+  },
+  "debtOpeningRemoveLink": "Remove link",
+  "@debtOpeningRemoveLink": {
+    "description": "Accessibility action (tooltip and semantics) of the × button that removes the movement linked as a new debt's opening record."
+  },
+  "debtOpeningLinkedSubtitle": "{date} · {category}",
+  "@debtOpeningLinkedSubtitle": {
+    "description": "Subtitle of the band that shows the movement linked as a new debt's opening record: the movement date and its category name (when the note is the band's title).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "debtOpeningLinkedSubtitleSolo": "{date}",
+  "@debtOpeningLinkedSubtitleSolo": {
+    "description": "Subtitle of the band that shows the movement linked as a new debt's opening record, when it only shows the date (the title is already the category or the \"Movement\" fallback).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "debtInitialRegistroTitle": "Create an initial record for this debt?",
   "debtInitialRegistroMessage": "If you create it, the balance of the account you pick will change.",
   "debtInitialRegistroSoloDeuda": "No, just the debt",

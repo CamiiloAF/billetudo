@@ -3368,6 +3368,66 @@ abstract class AppLocalizations {
   /// **'No pudimos enlazar el movimiento. Intenta de nuevo.'**
   String get debtLinkError;
 
+  /// Título del selector de movimientos que será el registro inicial de una deuda nueva.
+  ///
+  /// In es, this message translates to:
+  /// **'Enlazar el registro inicial de {debt}'**
+  String debtOpeningLinkBannerTitle(String debt);
+
+  /// Título del selector de movimientos que será el registro inicial de una deuda nueva, cuando el usuario todavía no escribió el nombre de la deuda (el nombre es opcional y el selector se abre antes de ese campo).
+  ///
+  /// In es, this message translates to:
+  /// **'Enlazar el registro inicial'**
+  String get debtOpeningLinkBannerTitleNoName;
+
+  /// No description provided for @debtOpeningLinkBannerBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige el movimiento que ya registraste: será el registro inicial de esta deuda, por su monto, sin crear un movimiento nuevo.'**
+  String get debtOpeningLinkBannerBody;
+
+  /// No description provided for @debtOpeningLinkError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos enlazar ese movimiento. Elige otro o intenta de nuevo.'**
+  String get debtOpeningLinkError;
+
+  /// Mensaje del estado vacío del selector de registro inicial de una deuda, cuando ningún movimiento cumple las condiciones para enlazarse.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay movimientos que puedas enlazar todavía'**
+  String get debtOpeningLinkEmptyMessage;
+
+  /// Acción de la banda del movimiento enlazado como registro inicial de una deuda nueva: reabre el selector para cambiar ese movimiento.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar'**
+  String get debtOpeningChange;
+
+  /// Título de la banda que muestra el movimiento enlazado como registro inicial de una deuda nueva, cuando ese movimiento no tiene nota ni categoría.
+  ///
+  /// In es, this message translates to:
+  /// **'Movimiento'**
+  String get debtOpeningLinkedMovementFallback;
+
+  /// Acción de accesibilidad (tooltip y semántica) del botón × de la banda que quita el movimiento enlazado como registro inicial de una deuda nueva.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar enlace'**
+  String get debtOpeningRemoveLink;
+
+  /// Subtítulo de la banda del movimiento enlazado como registro inicial: la fecha del movimiento y el nombre de su categoría (cuando la nota es el título de la banda).
+  ///
+  /// In es, this message translates to:
+  /// **'{date} · {category}'**
+  String debtOpeningLinkedSubtitle(String date, String category);
+
+  /// Subtítulo de la banda del movimiento enlazado como registro inicial cuando sólo muestra la fecha (el título ya es la categoría o el fallback "Movimiento").
+  ///
+  /// In es, this message translates to:
+  /// **'{date}'**
+  String debtOpeningLinkedSubtitleSolo(String date);
+
   /// No description provided for @debtInitialRegistroTitle.
   ///
   /// In es, this message translates to:

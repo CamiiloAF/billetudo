@@ -19,12 +19,19 @@ import '../../../../core/widgets/keyboard_done_toolbar.dart';
 ///
 /// [boxed] wraps the héroe in the form's `$surface` card; the sheets pass
 /// `false` for the plain, card-less héroe.
+///
+/// [readOnly] is the create-debt form's linked-opening state (`T0kMm`): the
+/// opening figure then belongs to an existing movement, so the héroe becomes a
+/// display value — no keyboard, no focus, no caret and no [onChanged] — that
+/// always reflects [initialAmountMinor]. Every other caller keeps the editable
+/// héroe.
 class DebtAmountHeroField extends StatefulWidget {
   const DebtAmountHeroField({
     required this.label,
     required this.currency,
     required this.initialAmountMinor,
     required this.onChanged,
+    this.readOnly = false,
     this.boxed = false,
     this.currencyLabel,
     this.onTapCurrency,
@@ -42,8 +49,16 @@ class DebtAmountHeroField extends StatefulWidget {
   final String currency;
 
   /// Seeds the field once; later edits are the field's own.
+  ///
+  /// In [readOnly] mode this is the only source of truth: the field re-seeds
+  /// whenever it changes, so linking/removing/changing a movement always shows
+  /// that movement's amount.
   final int initialAmountMinor;
   final ValueChanged<int> onChanged;
+
+  /// Renders the héroe as a display value: not editable, not focusable, no
+  /// caret, and [onChanged] is never called.
+  final bool readOnly;
 
   final bool boxed;
 
@@ -102,15 +117,28 @@ class _DebtAmountHeroFieldState extends State<DebtAmountHeroField> {
   @override
   void didUpdateWidget(DebtAmountHeroField oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.readOnly) {
+      // The displayed figure is always the widget's own: re-seed on any amount
+      // change (link → change → remove) or currency change, which may drop
+      // cents.
+      if (widget.initialAmountMinor != _currentMinor() ||
+          widget.currency != oldWidget.currency) {
+        _setText(_seed(widget.initialAmountMinor, widget.currency));
+      }
+      return;
+    }
     // Only re-seed when the currency changes (its precision may drop cents);
     // the value itself is the field's own once the user starts typing.
     if (widget.currency != oldWidget.currency) {
-      final text = _seed(_currentMinor(), widget.currency);
-      _controller.value = TextEditingValue(
-        text: text,
-        selection: TextSelection.collapsed(offset: text.length),
-      );
+      _setText(_seed(_currentMinor(), widget.currency));
     }
+  }
+
+  void _setText(String text) {
+    _controller.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
   }
 
   int _currentMinor() => MoneyFormatter.parseMinor(_controller.text) ?? 0;
@@ -145,12 +173,18 @@ class _DebtAmountHeroFieldState extends State<DebtAmountHeroField> {
           child: TextField(
             key: widget.fieldKey,
             controller: _controller,
-            focusNode: widget.focusNode,
-            autofocus: widget.autofocus,
+            // A linked opening movement is shown, not typed: no focus, no
+            // keyboard, no caret and no onChanged. The value still re-seeds
+            // from `initialAmountMinor`, so it follows the attached movement.
+            readOnly: widget.readOnly,
+            canRequestFocus: !widget.readOnly,
+            showCursor: !widget.readOnly,
+            focusNode: widget.readOnly ? null : widget.focusNode,
+            autofocus: !widget.readOnly && widget.autofocus,
             textAlign: TextAlign.center,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            textInputAction: widget.textInputAction,
-            onSubmitted: widget.onSubmitted == null
+            textInputAction: widget.readOnly ? null : widget.textInputAction,
+            onSubmitted: widget.readOnly || widget.onSubmitted == null
                 ? null
                 : (_) => widget.onSubmitted!.call(),
             // The hero mimics a display value; the native selection handle
@@ -165,7 +199,7 @@ class _DebtAmountHeroFieldState extends State<DebtAmountHeroField> {
                 decimals: MoneyFormatter.inputDecimals(widget.currency),
               ),
             ],
-            onChanged: _onChanged,
+            onChanged: widget.readOnly ? null : _onChanged,
             cursorColor: colors.primary,
             style: theme.textTheme.displaySmall?.copyWith(
               color: colors.textPrimary,

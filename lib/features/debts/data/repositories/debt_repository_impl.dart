@@ -21,12 +21,14 @@ import '../../domain/entities/debt_draft.dart';
 import '../../domain/entities/debt_entry.dart';
 import '../../domain/entities/debt_entry_draft.dart';
 import '../../domain/entities/debt_installment.dart';
+import '../../domain/entities/debt_opening_movement_candidate.dart';
 import '../../domain/entities/debt_with_balance.dart';
 import '../../domain/entities/debts_summary.dart';
 import '../../domain/repositories/debt_repository.dart';
 import '../../domain/services/debt_balance_calculator.dart';
 import '../../domain/services/debt_category_seed.dart';
 import '../../domain/services/debt_event_rules.dart';
+import '../../domain/services/debt_opening_link_rules.dart';
 import '../datasources/debts_local_datasource.dart';
 import '../models/debt_cash_event_mapper.dart';
 import '../models/debt_entry_mapper.dart';
@@ -244,6 +246,65 @@ class DebtRepositoryImpl implements DebtRepository {
           updatedAt: now.millisecondsSinceEpoch,
         );
         return Right(DebtMapper.toEntity(row));
+      });
+
+  @override
+  FutureResult<DebtOpeningMovementCandidate> getOpeningMovementCandidate(
+    String transactionId,
+  ) =>
+      _guard(() async {
+        // `getTransaction` already excludes trashed/tombstoned rows, so a null
+        // here means "not available", the same aliveness contract as getDebt.
+        final row = await _local.getTransaction(transactionId);
+        if (row == null) {
+          return Left(
+            NotFoundFailure('transaction "$transactionId" does not exist'),
+          );
+        }
+        return Right(_toOpeningCandidate(row));
+      });
+
+  @override
+  FutureResult<Debt> createDebtWithLinkedMovement({
+    required DebtDraft draft,
+    required String transactionId,
+  }) =>
+      _guard(() async {
+        final now = DateTime.now();
+        // The opening figure lives entirely in the linked movement: the debt
+        // stores 0 and points at it, so the derived balance counts it once.
+        final debtCompanion =
+            DebtMapper.toInsertCompanion(draft, now: now).copyWith(
+          principalMinor: const Value(0),
+          initialTransactionId: Value(transactionId),
+        );
+        try {
+          final row = await _local.createDebtWithLinkedMovement(
+            debtCompanion: debtCompanion,
+            transactionId: transactionId,
+            expectedType: TransactionMapper.typeToDb(
+              DebtEventRules.cashEventType(
+                direction: draft.direction,
+                kind: DebtCashEventKind.disbursement,
+              ),
+            ),
+            currency: draft.currency,
+            startDate: draft.startDate ?? now,
+            updatedAt: now.millisecondsSinceEpoch,
+          );
+          return Right(DebtMapper.toEntity(row));
+        } on DebtOpeningLinkConflict {
+          // Expected flow, not a database error: the movement stopped being
+          // eligible between the eligibility read and this write. The
+          // datasource already rolled the debt insert back, so nothing was
+          // written.
+          return const Left(
+            ValidationFailure(
+              'the movement is no longer available to be linked',
+              field: DebtOpeningLinkRules.fieldTransactionId,
+            ),
+          );
+        }
       });
 
   @override
@@ -512,6 +573,20 @@ class DebtRepositoryImpl implements DebtRepository {
         }
         return const Right(unit);
       });
+
+  /// Projects a stored movement onto the narrow shape the opening-link rules
+  /// judge. A domain-level mapper would pay for itself with a second consumer;
+  /// today the only one is [getOpeningMovementCandidate].
+  DebtOpeningMovementCandidate _toOpeningCandidate(db.Transaction row) =>
+      DebtOpeningMovementCandidate(
+        id: row.id,
+        amountMinor: row.amountMinor,
+        currency: row.currency,
+        type: TransactionMapper.typeToDomain(row.type),
+        date: row.date,
+        debtId: row.debtId,
+        goalId: row.goalId,
+      );
 
   Map<String, List<DebtEntry>> _groupEntries(List<db.DebtEntry> rows) {
     final byDebt = <String, List<DebtEntry>>{};

@@ -10,13 +10,17 @@ import '../../domain/entities/debt.dart';
 import '../../domain/entities/debt_detail.dart';
 import '../../domain/entities/debt_draft.dart';
 import '../../domain/entities/debt_ledger_entry.dart';
+import '../../domain/services/debt_opening_link_rules.dart';
 import '../../domain/usecases/create_debt.dart';
+import '../../domain/usecases/create_debt_with_linked_movement.dart';
 import '../../domain/usecases/create_debt_with_opening_movement.dart';
 import '../../domain/usecases/delete_debt.dart';
 import '../../domain/usecases/update_debt.dart';
 import '../../domain/usecases/update_initial_movement.dart';
 import '../../domain/usecases/watch_debt_detail.dart';
 import 'debt_form_state.dart';
+import 'debt_opening_link_draft.dart';
+import 'debt_opening_link_selection.dart';
 
 /// Drives crear/editar deuda (HU-01/HU-05 + item 2/2b).
 ///
@@ -24,7 +28,10 @@ import 'debt_form_state.dart';
 /// `UpdateDebt`; every validation rule lives in `DebtDraft.validated()`, so the
 /// form never re-implements one. On create, the "Crear deuda" CTA no longer
 /// saves directly: it offers a **registro inicial** (item 2) — either the debt
-/// alone, or the debt plus an opening movement against a chosen account. On
+/// alone, or the debt plus an opening movement against a chosen account. When
+/// the user instead attached an **already-registered** movement
+/// (`attachOpeningMovement`), the CTA creates the debt linking that movement
+/// with no sheet, and the opening figure is the movement's own amount. On
 /// edit, changing the opening figure of a debt that already has a registro
 /// offers to sync that movement (item 2b).
 @injectable
@@ -32,6 +39,7 @@ class DebtFormCubit extends Cubit<DebtFormState> {
   DebtFormCubit(
     this._createDebt,
     this._createDebtWithOpeningMovement,
+    this._createDebtWithLinkedMovement,
     this._updateDebt,
     this._updateInitialMovement,
     this._deleteDebt,
@@ -41,6 +49,7 @@ class DebtFormCubit extends Cubit<DebtFormState> {
 
   final CreateDebt _createDebt;
   final CreateDebtWithOpeningMovement _createDebtWithOpeningMovement;
+  final CreateDebtWithLinkedMovement _createDebtWithLinkedMovement;
   final UpdateDebt _updateDebt;
   final UpdateInitialMovement _updateInitialMovement;
   final DeleteDebt _deleteDebt;
@@ -159,8 +168,12 @@ class DebtFormCubit extends Cubit<DebtFormState> {
     return text.replaceAll('.', ',');
   }
 
-  void directionChanged(DebtDirection direction) =>
-      emit(state.copyWith(direction: direction));
+  void directionChanged(DebtDirection direction) => emit(
+        _withOpeningLinkGuard(
+          state.copyWith(direction: direction),
+          invalidatesLink: direction != state.direction,
+        ),
+      );
 
   void amountChanged(int amountMinor) => emit(
         state.copyWith(
@@ -182,11 +195,42 @@ class DebtFormCubit extends Cubit<DebtFormState> {
   void counterpartyChanged(String counterparty) =>
       emit(state.copyWith(counterparty: counterparty));
 
-  void currencyChanged(String currency) =>
-      emit(state.copyWith(currency: currency));
+  void currencyChanged(String currency) => emit(
+        _withOpeningLinkGuard(
+          state.copyWith(currency: currency),
+          invalidatesLink: currency != state.currency,
+        ),
+      );
 
-  void startDateChanged(DateTime startDate) =>
-      emit(state.copyWith(startDate: startDate));
+  void startDateChanged(DateTime startDate) {
+    emit(
+      _withOpeningLinkGuard(
+        state.copyWith(startDate: startDate),
+        invalidatesLink: _startDateInvalidatesLink(startDate),
+      ),
+    );
+  }
+
+  /// Whether moving the start date to [startDate] leaves the linked opening
+  /// movement ineligible.
+  ///
+  /// Eligibility only requires that the movement is not dated BEFORE the
+  /// debt's start day, so moving the start day back (or keeping it the same
+  /// day) keeps the link: the movement is still a valid opening. Only a start
+  /// day after the movement's day drops the link.
+  bool _startDateInvalidatesLink(DateTime startDate) {
+    final linked = state.linkedOpeningMovement;
+    if (linked == null) {
+      return false;
+    }
+    final startDay = DateTime(startDate.year, startDate.month, startDate.day);
+    final movementDay = DateTime(
+      linked.date.year,
+      linked.date.month,
+      linked.date.day,
+    );
+    return startDay.isAfter(movementDay);
+  }
 
   void dueDateChanged(DateTime? dueDate) => emit(
         state.copyWith(
@@ -208,20 +252,120 @@ class DebtFormCubit extends Cubit<DebtFormState> {
   void accrualModeChanged(DebtAccrualMode accrualMode) =>
       emit(state.copyWith(accrualMode: accrualMode));
 
+  /// The navigation context for the form's "¿Ya lo registraste? Enlaza un
+  /// movimiento" row (create only): the picker filters movements by the
+  /// debt's opening direction, its currency and its start day, and names the
+  /// debt in the banner. Always built from the live form values, so changing
+  /// the direction/currency/date and then linking filters against the values
+  /// that will actually be saved.
+  DebtOpeningLinkDraft get openingLinkDraft => DebtOpeningLinkDraft(
+        debtName: state.name,
+        direction: state.direction,
+        currency: state.currency,
+        startDate: state.startDate ?? _today(),
+      );
+
+  /// Attaches the movement the picker returned as this new debt's opening
+  /// record (decision D1): the opening figure becomes the movement's amount
+  /// and the figure the user had typed is remembered so
+  /// [clearOpeningMovement] can restore it.
+  ///
+  /// Create only. On edit the debt already owns its opening record, so the
+  /// request is rejected with a [ValidationFailure] instead of silently
+  /// changing what the debt points at.
+  void attachOpeningMovement(DebtOpeningLinkSelection selection) {
+    if (state.isEditing) {
+      emit(
+        state.copyWith(
+          status: DebtFormStatus.ready,
+          failedField: () => DebtOpeningLinkRules.fieldTransactionId,
+          failure: () => const ValidationFailure(
+            'an existing debt cannot link its opening movement',
+            field: DebtOpeningLinkRules.fieldTransactionId,
+          ),
+        ),
+      );
+      return;
+    }
+    // Re-picking a movement replaces the summary but never overwrites the
+    // figure the user originally typed: the first link already saved it.
+    emit(
+      state.copyWith(
+        amountBeforeLinkMinor: () => state.hasLinkedOpeningMovement
+            ? state.amountBeforeLinkMinor
+            : state.amountMinor,
+        amountMinor: selection.amountMinor,
+        linkedOpeningMovement: () => selection,
+        failedField: () => null,
+        failure: () => null,
+      ),
+    );
+  }
+
+  /// Removes the attached movement and restores the opening figure the user
+  /// had typed before linking, so the form is exactly where they left it.
+  void clearOpeningMovement() {
+    if (!state.hasLinkedOpeningMovement) {
+      return;
+    }
+    emit(
+      _withoutOpeningMovement(state).copyWith(
+        failedField: () => null,
+        failure: () => null,
+      ),
+    );
+  }
+
+  /// [base] with the link dropped and the pre-link figure restored.
+  ///
+  /// The restore value is read from the CURRENT state, not from [base]: it
+  /// belongs to the link being dropped, not to the field change that caused it.
+  DebtFormState _withoutOpeningMovement(DebtFormState base) => base.copyWith(
+        amountMinor: state.amountBeforeLinkMinor ?? base.amountMinor,
+        linkedOpeningMovement: () => null,
+        amountBeforeLinkMinor: () => null,
+      );
+
+  /// Drops a linked opening movement when [invalidatesLink], silently and with
+  /// no sheet.
+  ///
+  /// The picker's eligibility is anchored to the direction (the movement type
+  /// is derived from it), the currency (the movement's amount becomes the
+  /// debt's opening figure, so both must match) and the start date (a movement
+  /// can't predate the debt). A direction or currency change always makes the
+  /// attached movement incoherent; a start-date change only does when the new
+  /// start day is AFTER the movement's day (see
+  /// [_startDateInvalidatesLink]) — moving it back keeps the movement eligible.
+  /// In the invalidating cases the link is dropped and the typed figure comes
+  /// back — the same state the user had before linking. Nothing was persisted
+  /// yet, so there is nothing to warn about.
+  DebtFormState _withOpeningLinkGuard(
+    DebtFormState next, {
+    required bool invalidatesLink,
+  }) =>
+      invalidatesLink && state.hasLinkedOpeningMovement
+          ? _withoutOpeningMovement(next)
+          : next;
+
   /// The "Crear deuda" / "Guardar cambios" CTA. On create it offers a registro
-  /// inicial (item 2) instead of saving directly; on edit it saves and, when
-  /// the opening figure of a registro debt changed, offers to sync the movement
-  /// (item 2b).
+  /// inicial (item 2) instead of saving directly, unless an existing movement
+  /// was attached — then it creates the debt linking it with no sheet. On edit
+  /// it saves and, when the opening figure of a registro debt changed, offers
+  /// to sync the movement (item 2b).
   Future<void> submit() async {
     if (state.isSaving) {
       return;
     }
 
-    // Validate against what the user actually typed into the héroe (must be
-    // > 0). A registro debt keeps its stored principal at 0, but that collapse
-    // is a persistence detail the repository applies on update — the draft the
-    // form validates always carries the user's opening figure.
-    final draft = _buildDraft(state.amountMinor);
+    final linked = state.linkedOpeningMovement;
+
+    // Validate against the opening figure that will actually be persisted. A
+    // linked movement's amount wins over anything the héroe shows (decision
+    // D1: the user never types the amount twice). A registro debt keeps its
+    // stored principal at 0, but that collapse is a persistence detail the
+    // repository applies on update — the draft the form validates always
+    // carries the user's opening figure.
+    final draft = _buildDraft(linked?.amountMinor ?? state.amountMinor);
 
     final validation = draft.validated();
     final invalidField = validation.fold(
@@ -241,6 +385,14 @@ class DebtFormCubit extends Cubit<DebtFormState> {
 
     if (state.isEditing) {
       await _submitEdit(draft);
+      return;
+    }
+
+    // An attached movement already IS the registro inicial: create the debt
+    // linking it and skip the sheet entirely, so the user never chooses
+    // between "solo la deuda" and "elegir cuenta" after having picked one.
+    if (linked != null) {
+      await _createWithLinkedMovement(draft, linked);
       return;
     }
 
@@ -372,6 +524,48 @@ class DebtFormCubit extends Cubit<DebtFormState> {
   Future<void> chooseSoloDeuda() async {
     emit(state.copyWith(prompt: () => null));
     await _createSoloDeuda();
+  }
+
+  /// The CTA with an attached existing movement: create the debt linking that
+  /// movement (no sheet, no new movement). The draft carries the movement's
+  /// amount because that is the debt's opening figure; the use case re-reads
+  /// the movement and re-applies the eligibility rules, so a movement claimed
+  /// or trashed in the meantime surfaces here as a `ready + failure` state.
+  Future<void> _createWithLinkedMovement(
+    DebtDraft draft,
+    DebtOpeningLinkSelection selection,
+  ) async {
+    emit(
+      state.copyWith(
+        status: DebtFormStatus.saving,
+        prompt: () => null,
+        failedField: () => null,
+        failure: () => null,
+      ),
+    );
+    final result = await _createDebtWithLinkedMovement(
+      draft: draft,
+      transactionId: selection.transactionId,
+    );
+    if (isClosed) {
+      return;
+    }
+    result.fold(
+      (failure) => emit(
+        state.copyWith(
+          status: DebtFormStatus.ready,
+          // Every failure here is about the linked movement (the draft itself
+          // already validated), so point the form at the movement picker even
+          // when the failure is not a `ValidationFailure` (e.g. the movement
+          // was deleted or the write hit the database). Otherwise the page has
+          // no `failedField` to react to and silently stays on the form while
+          // the user retries the same failing CTA.
+          failedField: () => DebtOpeningLinkRules.fieldTransactionId,
+          failure: () => failure,
+        ),
+      ),
+      (_) => emit(state.copyWith(status: DebtFormStatus.saved)),
+    );
   }
 
   /// Item 2 "Sí, elegir cuenta" (after the account picker resolved): create the

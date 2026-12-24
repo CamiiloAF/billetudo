@@ -2,6 +2,7 @@ import 'package:billetudo/features/debts/domain/entities/debt.dart';
 import 'package:billetudo/features/debts/domain/entities/debt_draft.dart';
 import 'package:billetudo/features/debts/presentation/cubit/debt_form_cubit.dart';
 import 'package:billetudo/features/debts/presentation/cubit/debt_form_state.dart';
+import 'package:billetudo/features/debts/presentation/cubit/debt_opening_link_selection.dart';
 import 'package:billetudo/features/debts/presentation/pages/debt_form_page.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
@@ -19,11 +20,26 @@ class MockDebtFormCubit extends MockCubit<DebtFormState>
 /// and the interest card with its Manual/Automático accrual mode. Editing
 /// prefills every field and reveals the "Eliminar deuda" link.
 ///
-/// States captured: create (empty), edit (prefilled with an automatic rate,
-/// showing the delete link), and the name-required validation error. Each in
-/// light and dark.
+/// States captured: create (empty, now with the "link an existing movement"
+/// row), create with an already-linked movement (the read-only hero + the
+/// linked band, `T0kMm`), edit (prefilled with an automatic rate, showing the
+/// delete link and — deliberately — neither the row nor the band), the
+/// name-required validation error, the amount error and the due-date error.
+/// Each in light and dark.
 void main() {
   late MockDebtFormCubit cubit;
+
+  DebtOpeningLinkSelection linkedSelection({
+    String? note = 'Sueldo',
+    String? categoryName = 'Salario',
+  }) =>
+      DebtOpeningLinkSelection(
+        transactionId: 't-mov',
+        amountMinor: 75000000,
+        date: DateTime(2026, 3, 10),
+        note: note,
+        categoryName: categoryName,
+      );
 
   setUpAll(() async {
     disableGoogleFontsRuntimeFetching();
@@ -69,6 +85,51 @@ void main() {
           startDate: DateTime(2026, 7, 5),
         ),
         'create_$suffix',
+        brightness: brightness,
+      );
+    });
+
+    // Create with an already-linked movement (`T0kMm`): the héroe is a
+    // read-only display of the movement's amount and the band replaces the
+    // "link an existing movement" row.
+    testWidgets('crear: con movimiento enlazado ($suffix)', (tester) async {
+      await golden(
+        tester,
+        DebtFormState(
+          status: DebtFormStatus.ready,
+          direction: DebtDirection.iOwe,
+          amountMinor: 75000000,
+          amountBeforeLinkMinor: 500000,
+          name: 'Préstamo a Andrés',
+          startDate: DateTime(2026, 7, 5),
+          linkedOpeningMovement: linkedSelection(),
+        ),
+        'create_linked_$suffix',
+        brightness: brightness,
+      );
+    });
+
+    // Same linked state for "Me deben", so the band/read-only hero are
+    // verified in both directions.
+    testWidgets('crear: con movimiento enlazado, "Me deben" ($suffix)',
+        (tester) async {
+      await golden(
+        tester,
+        DebtFormState(
+          status: DebtFormStatus.ready,
+          direction: DebtDirection.owedToMe,
+          directionBaseline: DebtDirection.owedToMe,
+          amountMinor: 90000000,
+          amountBeforeLinkMinor: 700000,
+          name: 'Le presté a Andrés',
+          counterparty: 'Andrés',
+          startDate: DateTime(2026, 7, 5),
+          linkedOpeningMovement: linkedSelection(
+            note: 'Préstamo a Andrés',
+            categoryName: 'Otros gastos',
+          ),
+        ),
+        'create_linked_owed_to_me_$suffix',
         brightness: brightness,
       );
     });

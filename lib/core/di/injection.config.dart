@@ -624,6 +624,8 @@ import 'package:billetudo/features/debts/domain/usecases/close_debt.dart'
     as _i939;
 import 'package:billetudo/features/debts/domain/usecases/create_debt.dart'
     as _i247;
+import 'package:billetudo/features/debts/domain/usecases/create_debt_with_linked_movement.dart'
+    as _i293;
 import 'package:billetudo/features/debts/domain/usecases/create_debt_with_opening_movement.dart'
     as _i398;
 import 'package:billetudo/features/debts/domain/usecases/delete_debt.dart'
@@ -2032,6 +2034,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i939.CloseDebt(gh<_i932.DebtRepository>()));
     gh.factory<_i247.CreateDebt>(
         () => _i247.CreateDebt(gh<_i932.DebtRepository>()));
+    gh.factory<_i293.CreateDebtWithLinkedMovement>(
+        () => _i293.CreateDebtWithLinkedMovement(gh<_i932.DebtRepository>()));
     gh.factory<_i398.CreateDebtWithOpeningMovement>(
         () => _i398.CreateDebtWithOpeningMovement(gh<_i932.DebtRepository>()));
     gh.factory<_i644.DeleteDebt>(
@@ -2537,15 +2541,6 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i837.WatchAccounts>(),
           gh<_i42.WatchDebts>(),
         ));
-    gh.factory<_i457.DebtFormCubit>(() => _i457.DebtFormCubit(
-          gh<_i247.CreateDebt>(),
-          gh<_i398.CreateDebtWithOpeningMovement>(),
-          gh<_i779.UpdateDebt>(),
-          gh<_i425.UpdateInitialMovement>(),
-          gh<_i644.DeleteDebt>(),
-          gh<_i1003.WatchDebtDetail>(),
-          gh<_i837.WatchAccounts>(),
-        ));
     gh.factory<_i455.ExecuteAiAction>(() => _i455.ExecuteAiAction(
           gh<_i526.CreateBudget>(),
           gh<_i97.CreateGoal>(),
@@ -2679,6 +2674,16 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i401.SaveCopyCubit>(() => _i401.SaveCopyCubit(
           gh<_i237.CreateFullBackup>(),
           gh<_i936.MarkBackupSaved>(),
+        ));
+    gh.factory<_i457.DebtFormCubit>(() => _i457.DebtFormCubit(
+          gh<_i247.CreateDebt>(),
+          gh<_i398.CreateDebtWithOpeningMovement>(),
+          gh<_i293.CreateDebtWithLinkedMovement>(),
+          gh<_i779.UpdateDebt>(),
+          gh<_i425.UpdateInitialMovement>(),
+          gh<_i644.DeleteDebt>(),
+          gh<_i1003.WatchDebtDetail>(),
+          gh<_i837.WatchAccounts>(),
         ));
     gh.factory<_i1057.ResolveAiToolCall>(() => _i1057.ResolveAiToolCall(
           gh<_i832.WatchTransactions>(),

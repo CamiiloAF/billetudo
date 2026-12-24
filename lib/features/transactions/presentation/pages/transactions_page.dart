@@ -387,9 +387,17 @@ class _TransactionsPageState extends State<TransactionsPage>
                                           constraints.remainingPaintExtent,
                                     ),
                                     child: TransactionsEmptyState(
-                                      message: _isUnfiltered(state.filter)
-                                          ? l10n.transactionsEmptyMessage
-                                          : l10n.transactionsEmptyPeriodMessage,
+                                      // Link mode can say something more
+                                      // useful than "no movements yet" when
+                                      // its own filters leave nothing to link
+                                      // (e.g. the opening-record picker: no
+                                      // eligible movement). The ordinary copy
+                                      // stays as the fallback.
+                                      message: linkMode?.emptyMessage ??
+                                          (_isUnfiltered(state.filter)
+                                              ? l10n.transactionsEmptyMessage
+                                              : l10n
+                                                  .transactionsEmptyPeriodMessage),
                                     ),
                                   ),
                                 );

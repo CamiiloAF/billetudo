@@ -3,6 +3,25 @@ import 'package:injectable/injectable.dart';
 
 import '../../../../core/database/app_database.dart';
 
+/// Raised by [DebtsLocalDatasource.createDebtWithLinkedMovement] when the
+/// movement to be claimed no longer matches the opening-link guard by the time
+/// the write runs — another writer linked/trashed it, or it never satisfied the
+/// same conditions the domain rules approved.
+///
+/// Throwing is deliberate: it aborts the enclosing Drift transaction, so the
+/// debt inserted a moment earlier is rolled back and no half-linked state (a
+/// debt pointing at a movement that belongs to someone else) can survive. The
+/// repository maps it to a `ValidationFailure`; it must never surface as a
+/// `DatabaseFailure`.
+class DebtOpeningLinkConflict implements Exception {
+  const DebtOpeningLinkConflict(this.transactionId);
+
+  final String transactionId;
+
+  @override
+  String toString() => 'DebtOpeningLinkConflict(transactionId: $transactionId)';
+}
+
 /// Drift queries for the Deudas feature: `Debts` and `DebtEntries` CRUD, plus
 /// the read side of the cash `Transaction`s that carry a debt id.
 ///
@@ -192,6 +211,9 @@ class DebtsLocalDatasource {
       _db.into(_db.transactions).insertReturning(companion);
 
   /// Reads a transaction ignoring the debt filter, to validate a link target.
+  /// Also backs `DebtRepositoryImpl.getOpeningMovementCandidate`: a movement
+  /// already claimed by another debt/goal is still returned there, so the
+  /// domain rules can reject it with a specific reason.
   Future<Transaction?> getTransaction(String id) => (_db.select(_db.transactions)
         ..where((t) => t.id.equals(id) & t.deletedAt.isNull() & t.tombstonedAt.isNull()))
       .getSingleOrNull();
@@ -235,6 +257,60 @@ class DebtsLocalDatasource {
           ),
         );
         return rows.first;
+      });
+
+  /// "Vincular un movimiento ya registrado": inserts the debt (whose
+  /// `initialTransactionId` already points at [transactionId], `principalMinor`
+  /// 0) and claims the existing movement by stamping its `debtId` — both in one
+  /// transaction, so the composite either exists completely or not at all.
+  ///
+  /// The claim is a **guarded** update that re-applies the opening-link rules in
+  /// SQL, because the movement was read before the transaction began and could
+  /// have been claimed or trashed since: it must still be alive
+  /// (`deletedAt`/`tombstonedAt` null), unclaimed (`debtId`/`goalId` null), of
+  /// [expectedType], in [currency], with a positive amount, and dated on or
+  /// after the calendar day of [startDate]. Only `debtId` and `updatedAt` are
+  /// written — amount, currency, category, note and `countsInBudget` stay as the
+  /// user recorded them.
+  ///
+  /// When the guard matches nothing, this throws [DebtOpeningLinkConflict]: the
+  /// throw rolls the debt insert back, so no debt is left pointing at a
+  /// movement it does not own.
+  Future<Debt> createDebtWithLinkedMovement({
+    required DebtsCompanion debtCompanion,
+    required String transactionId,
+    required EntryType expectedType,
+    required String currency,
+    required DateTime startDate,
+    required int updatedAt,
+  }) =>
+      _db.transaction(() async {
+        final debt = await _db.into(_db.debts).insertReturning(debtCompanion);
+        final startDay =
+            DateTime(startDate.year, startDate.month, startDate.day);
+        final claimed = await (_db.update(_db.transactions)
+              ..where(
+                (t) =>
+                    t.id.equals(transactionId) &
+                    t.debtId.isNull() &
+                    t.goalId.isNull() &
+                    t.deletedAt.isNull() &
+                    t.tombstonedAt.isNull() &
+                    t.type.equalsValue(expectedType) &
+                    t.currency.equals(currency) &
+                    t.amountMinor.isBiggerThanValue(0) &
+                    t.date.isBiggerOrEqualValue(startDay),
+              ))
+            .writeReturning(
+          TransactionsCompanion(
+            debtId: Value(debt.id),
+            updatedAt: Value(updatedAt),
+          ),
+        );
+        if (claimed.isEmpty) {
+          throw DebtOpeningLinkConflict(transactionId);
+        }
+        return debt;
       });
 
   /// Item 2b: updates a linked opening movement's amount and type (the type

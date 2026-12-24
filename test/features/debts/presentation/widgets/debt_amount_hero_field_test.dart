@@ -14,6 +14,7 @@ void main() {
     required ValueChanged<int> onChanged,
     int initialAmountMinor = 0,
     bool autofocus = false,
+    bool readOnly = false,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -27,6 +28,7 @@ void main() {
             currency: currency,
             initialAmountMinor: initialAmountMinor,
             onChanged: onChanged,
+            readOnly: readOnly,
             autofocus: autofocus,
             fieldKey: const ValueKey('hero'),
           ),
@@ -69,7 +71,8 @@ void main() {
     expect(reported, 15000050);
   });
 
-  testWidgets('1b: un saldo COP entero se siembra sin decimales', (tester) async {
+  testWidgets('1b: un saldo COP entero se siembra sin decimales',
+      (tester) async {
     await pump(
       tester,
       currency: 'COP',
@@ -91,5 +94,61 @@ void main() {
     );
 
     expect(find.text('150.000,50'), findsOneWidget);
+  });
+
+  group('read-only (movimiento enlazado)', () {
+    testWidgets('muestra el monto, no se enfoca ni emite onChanged, sin caret',
+        (tester) async {
+      var calls = 0;
+      await pump(
+        tester,
+        currency: 'COP',
+        onChanged: (_) => calls++,
+        initialAmountMinor: 75000000,
+        readOnly: true,
+      );
+
+      expect(find.text('750.000'), findsOneWidget);
+
+      final field = tester.widget<TextField>(
+        find.byKey(const ValueKey('hero')),
+      );
+      expect(field.readOnly, isTrue);
+      expect(field.canRequestFocus, isFalse);
+      expect(
+        field.showCursor,
+        isFalse,
+        reason: 'un héroe enlazado no muestra caret: es un valor, no un campo',
+      );
+
+      await tester.tap(find.byKey(const ValueKey('hero')));
+      await tester.pump();
+
+      final editable = tester.widget<EditableText>(find.byType(EditableText));
+      expect(editable.focusNode.hasFocus, isFalse);
+      expect(calls, 0);
+    });
+
+    testWidgets('re-siembra cuando initialAmountMinor cambia (enlazar/cambiar)',
+        (tester) async {
+      await pump(
+        tester,
+        currency: 'COP',
+        onChanged: (_) {},
+        initialAmountMinor: 75000000,
+        readOnly: true,
+      );
+      expect(find.text('750.000'), findsOneWidget);
+
+      await pump(
+        tester,
+        currency: 'COP',
+        onChanged: (_) {},
+        initialAmountMinor: 90000000,
+        readOnly: true,
+      );
+      expect(find.text('900.000'), findsOneWidget);
+      expect(find.text('750.000'), findsNothing);
+    });
   });
 }

@@ -26,11 +26,13 @@ void main() {
   Future<void> pump(
     WidgetTester tester, {
     required TransactionsLinkMode? linkMode,
+    List<TransactionWithDetails> items = const [],
   }) async {
     when(() => listCubit.state).thenReturn(
       TransactionsListState(
         status: TransactionsListStatus.ready,
         filter: TransactionFilter(),
+        items: items,
       ),
     );
     await tester.pumpAppWidget(
@@ -99,6 +101,61 @@ void main() {
     expect(find.byIcon(LucideIcons.plus), findsOneWidget);
   });
 
+  // The opening-record picker can leave the list empty by its own filters
+  // (e.g. no movement is the debt's disbursement yet). It passes a link-mode
+  // empty message so the user reads why, instead of "no movements recorded
+  // yet" over a list they know is not empty.
+  testWidgets('modo enlazar sin movimientos elegibles usa su emptyMessage', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      items: [
+        TransactionWithDetails(
+          transaction: buildTransaction(
+            id: 'wrong-type',
+            type: TransactionType.income,
+            date: DateTime(2026, 4, 1),
+            currency: 'COP',
+          ),
+          accountName: 'Bancolombia',
+        ),
+      ],
+      linkMode: TransactionsLinkMode(
+        bannerTitle: 'Enlazar el registro inicial',
+        bannerBody: 'body',
+        emptyMessage: 'No hay movimientos que puedas enlazar todavía',
+        onCancel: () {},
+        onLinkTransaction: (_) async {},
+        requiredType: TransactionType.expense,
+        notBefore: DateTime(2000),
+      ),
+    );
+
+    expect(
+      find.text('No hay movimientos que puedas enlazar todavía'),
+      findsOneWidget,
+    );
+    // The list's own empty state stays as the fallback.
+    expect(find.text('Todavía no hay movimientos registrados.'), findsNothing);
+  });
+
+  testWidgets('sin emptyMessage el modo enlazar conserva el empty state actual',
+      (tester) async {
+    await pump(
+      tester,
+      linkMode: TransactionsLinkMode(
+        bannerTitle: 'Enlazar el registro inicial',
+        bannerBody: 'body',
+        onCancel: () {},
+        onLinkTransaction: (_) async {},
+      ),
+    );
+
+    expect(
+        find.text('Todavía no hay movimientos registrados.'), findsOneWidget);
+  });
+
   group('modo enlazar filtra por tipo y fecha (3a/3b)', () {
     final debtCreatedAt = DateTime(2026, 3, 10);
 
@@ -106,11 +163,17 @@ void main() {
       required String id,
       required TransactionType type,
       required DateTime date,
+      String currency = 'COP',
       String? debtId,
     }) =>
         TransactionWithDetails(
-          transaction:
-              buildTransaction(id: id, type: type, date: date, debtId: debtId),
+          transaction: buildTransaction(
+            id: id,
+            type: type,
+            date: date,
+            currency: currency,
+            debtId: debtId,
+          ),
           accountName: 'Bancolombia',
         );
 
@@ -118,6 +181,7 @@ void main() {
       WidgetTester tester, {
       required List<TransactionWithDetails> items,
       required TransactionType requiredType,
+      String? requiredCurrency,
     }) async {
       when(() => listCubit.state).thenReturn(
         TransactionsListState(
@@ -139,6 +203,7 @@ void main() {
               onLinkTransaction: (_) async {},
               requiredType: requiredType,
               notBefore: debtCreatedAt,
+              requiredCurrency: requiredCurrency,
             ),
           ),
         ),
@@ -192,6 +257,59 @@ void main() {
       );
 
       expect(find.byType(TransactionRow), findsOneWidget);
+    });
+
+    testWidgets('requiredCurrency deja solo los movimientos de esa moneda', (
+      tester,
+    ) async {
+      await pumpWithItems(
+        tester,
+        requiredType: TransactionType.expense,
+        requiredCurrency: 'COP',
+        items: [
+          // Visible: gasto en la moneda de la deuda.
+          item(
+            id: 'cop',
+            type: TransactionType.expense,
+            currency: 'COP',
+            date: DateTime(2026, 4, 1),
+          ),
+          // Oculto: mismo tipo y fecha, pero en otra moneda.
+          item(
+            id: 'usd',
+            type: TransactionType.expense,
+            currency: 'USD',
+            date: DateTime(2026, 4, 1),
+          ),
+        ],
+      );
+
+      expect(find.byType(TransactionRow), findsOneWidget);
+    });
+
+    testWidgets('requiredCurrency null conserva el comportamiento actual', (
+      tester,
+    ) async {
+      await pumpWithItems(
+        tester,
+        requiredType: TransactionType.expense,
+        items: [
+          item(
+            id: 'cop',
+            type: TransactionType.expense,
+            currency: 'COP',
+            date: DateTime(2026, 4, 1),
+          ),
+          item(
+            id: 'usd',
+            type: TransactionType.expense,
+            currency: 'USD',
+            date: DateTime(2026, 4, 1),
+          ),
+        ],
+      );
+
+      expect(find.byType(TransactionRow), findsNWidgets(2));
     });
 
     testWidgets('#4: un movimiento que ya tiene deuda no es enlazable', (

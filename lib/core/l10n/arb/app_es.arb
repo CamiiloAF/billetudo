@@ -1553,6 +1553,60 @@
   "@debtLinkBannerBody": {},
   "debtLinkError": "No pudimos enlazar el movimiento. Intenta de nuevo.",
   "@debtLinkError": {},
+  "debtOpeningLinkBannerTitle": "Enlazar el registro inicial de {debt}",
+  "@debtOpeningLinkBannerTitle": {
+    "description": "Título del selector de movimientos que será el registro inicial de una deuda nueva.",
+    "placeholders": {
+      "debt": {
+        "type": "String"
+      }
+    }
+  },
+  "debtOpeningLinkBannerTitleNoName": "Enlazar el registro inicial",
+  "@debtOpeningLinkBannerTitleNoName": {
+    "description": "Título del selector de movimientos que será el registro inicial de una deuda nueva, cuando el usuario todavía no escribió el nombre de la deuda (el nombre es opcional y el selector se abre antes de ese campo)."
+  },
+  "debtOpeningLinkBannerBody": "Elige el movimiento que ya registraste: será el registro inicial de esta deuda, por su monto, sin crear un movimiento nuevo.",
+  "@debtOpeningLinkBannerBody": {},
+  "debtOpeningLinkError": "No pudimos enlazar ese movimiento. Elige otro o intenta de nuevo.",
+  "@debtOpeningLinkError": {},
+  "debtOpeningLinkEmptyMessage": "No hay movimientos que puedas enlazar todavía",
+  "@debtOpeningLinkEmptyMessage": {
+    "description": "Mensaje del estado vacío del selector de registro inicial de una deuda, cuando ningún movimiento cumple las condiciones para enlazarse."
+  },
+  "debtOpeningChange": "Cambiar",
+  "@debtOpeningChange": {
+    "description": "Acción de la banda del movimiento enlazado como registro inicial de una deuda nueva: reabre el selector para cambiar ese movimiento."
+  },
+  "debtOpeningLinkedMovementFallback": "Movimiento",
+  "@debtOpeningLinkedMovementFallback": {
+    "description": "Título de la banda que muestra el movimiento enlazado como registro inicial de una deuda nueva, cuando ese movimiento no tiene nota ni categoría."
+  },
+  "debtOpeningRemoveLink": "Quitar enlace",
+  "@debtOpeningRemoveLink": {
+    "description": "Acción de accesibilidad (tooltip y semántica) del botón × de la banda que quita el movimiento enlazado como registro inicial de una deuda nueva."
+  },
+  "debtOpeningLinkedSubtitle": "{date} · {category}",
+  "@debtOpeningLinkedSubtitle": {
+    "description": "Subtítulo de la banda del movimiento enlazado como registro inicial: la fecha del movimiento y el nombre de su categoría (cuando la nota es el título de la banda).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "debtOpeningLinkedSubtitleSolo": "{date}",
+  "@debtOpeningLinkedSubtitleSolo": {
+    "description": "Subtítulo de la banda del movimiento enlazado como registro inicial cuando sólo muestra la fecha (el título ya es la categoría o el fallback \"Movimiento\").",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "debtInitialRegistroTitle": "¿Quieres crear un registro inicial para esta deuda?",
   "@debtInitialRegistroTitle": {},
   "debtInitialRegistroMessage": "Si lo creas, cambiará el saldo de la cuenta que elijas.",

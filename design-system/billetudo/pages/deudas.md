@@ -4,6 +4,8 @@ Sobreescribe/complementa `design-system/billetudo/MASTER.md`. Fuente real: `bill
 
 **Estado:** aprobado y terminado (claro + oscuro), tras varias rondas de auditoria adversarial con `ui-ux-reviewer` y correccion con `pencil-designer`. Incluye la extension de cierre/completar deuda (menu overflow, sheet de acciones, cierre manual, felicitacion al 100%, tab "Cerradas") aprobada 2026-07-24. Requisitos en `docs/requirements/fase-1/08-deudas.md` HU-02/HU-07. Cross-link con Pagos Programados: ver `09-pagos-programados.md`.
 
+**Extension 2026-11-12 — enlazar un movimiento ya registrado como registro inicial (dentro del form):** aprobado por el usuario (claro y oscuro). El form crear gana la fila **"¿Ya lo registraste? Enlaza un movimiento"** y el estado **"registro enlazado"** (hero en solo lectura + banda del movimiento). El sheet post-crear `EXQfv` **conserva sus dos opciones** para el camino de crear el registro en una cuenta. Ver seccion propia mas abajo.
+
 ## Frames
 
 Todas las piezas existen en tema Claro y en su copia Oscuro (`Copy()+theme:{mode:"dark"}`, mismo contenido/estructura, solo recolorea).
@@ -19,6 +21,8 @@ Todas las piezas existen en tema Claro y en su copia Oscuro (`Copy()+theme:{mode
 | Detalle — error (local-first) | `tVUoU` | `wvoMB` |
 | Form crear/editar deuda (Yo debo) | `dUryC` | `qEkJE` |
 | Form crear deuda — variante "Me deben" | `B36jV` | `pn5Qx` |
+| Form crear — **registro enlazado** (Yo debo) | `T0kMm` | `KCPdV` |
+| Form crear — **registro enlazado** · Me deben | `CVEAx` | `bkXjU` |
 | Sheet "registro inicial" post-crear | `EXQfv` | `gcOj9` |
 | Hoja confirmar actualizar registro (2b) | `hLe9z` | `G9qHX` |
 | Hoja registrar abono — toggle Si | `xbsY3` | `TOlMJ` |
@@ -105,7 +109,22 @@ Variante B ("Monto heroe"). Saldo de apertura como **heroe** + caret + pill de m
 
 Luego tasa de interes (%) y modo de interes (Manual/Automatico, `hFu41`) revelado. CTA "Crear deuda" fijo abajo (zona del pulgar).
 
-**El form NO lleva toggle de caja inline.** La decision de registrar el saldo de apertura en una cuenta (item 2, "registro inicial") NO vive en el form: se pregunta en un **sheet post-crear** al pulsar "Crear deuda" (ver abajo). Esto se decidio asi para no saturar el form.
+**El form NO lleva toggle de caja inline.** La decision de registrar el saldo de apertura en una cuenta (item 2, "registro inicial") NO vive en el form: se pregunta en un **sheet post-crear** al pulsar "Crear deuda" (ver abajo). Esto se decidio asi para no saturar el form. La unica pieza de registro inicial que si vive en el form es la fila **"¿Ya lo registraste? Enlaza un movimiento"** (extension 2026-11-12): no es un toggle de caja, es la via para **adoptar** un movimiento que el usuario ya tenia registrado (ver seccion siguiente).
+
+## Form crear — enlazar un movimiento ya registrado (extension 2026-11-12)
+
+Decision de producto: en vez de teclear el monto y luego descubrir que el movimiento ya existia (doble captura), el form permite **elegir un `Transaction` ya registrado como registro inicial**. Entonces **el monto de apertura se deriva del movimiento**: el hero pasa a **solo lectura** y no hay doble conteo (`Debts.principalMinor = 0`, `initialTransactionId` = el movimiento). Solo aplica al **crear** (en edicion la fila y la banda no aparecen).
+
+**Fila E1 — estado sin enlace (dentro de los 4 forms canonicos):** justo debajo de `Amount Hero` (orden: Field Direccion › Amount Hero › **Link Existing Row** › Field Nombre › Card Opcionales › Card Interes). Fila 350x46, fill transparente, gap 6, padding [14,12], centrada; icono `link-2` 16 + label 14/600, ambos en **`$primary-on-soft-strong`** (sobre `$background`: `$primary-on-soft` da 4.41:1 y falla AA; `-strong` da 6.03:1 claro / 6.71:1 oscuro). Copy: **"¿Ya lo registraste? Enlaza un movimiento"**. Node IDs de la fila en cada canonico:
+- `dUryC` → `WxnaW` · `B36jV` → `N0aEtt` · `qEkJE` → `uGLg7` · `pn5Qx` → `JP0J3`.
+Las 4 son copias planas (no hay master `reusable:true`); si se vuelve a tocar el patron, componentizarla primero.
+
+**Estado E2A — con movimiento enlazado (`T0kMm`/`KCPdV` Yo debo, `CVEAx`/`bkXjU` Me deben):**
+- **Hero en solo lectura**: mismo label "Saldo de apertura" y monto 38/800, **sin caret**, y el **pill de moneda sin chevron** (la moneda ya no se elige ahi). Muestra el monto del movimiento enlazado.
+- **Banda "Linked Movement Band"** (`J3kpGS` claro / `OyuWf` oscuro en Yo debo; `KdJ4H` / `dgEQY` en Me deben): 350x68, fill `$primary-soft`, radio 16, padding [12,14], gap 10; icono `link-2` 18 `$primary-on-soft`; columna con **titulo 14/600 `$primary-on-soft-strong`** = la identidad del movimiento (**nota del movimiento → si no hay, nombre de su categoria → si no, "Movimiento"**) y **subtitulo 12/500 `$text-secondary`** = fecha con año (`d MMM y`, ej. "12 nov 2026") y, cuando el titulo salio de la nota, `" · {categoria}"` (ej. "12 nov 2026 · Ingreso"; en Me deben la categoria del movimiento es de egreso, ej. "Gasto"). Titulo y subtitulo a 1 linea con ellipsis.
+- **Acciones** (ambas con tap target ≥44): **"Cambiar"** (`ZtSve`/`HvQZz`, 44x44 efectivo) reabre el picker; **"×"** discreto (`W1sV7n` con icono `gZRGW`, 44x44, `$primary-on-soft-strong`, sin fondo/borde, tooltip/semantica "Quitar enlace") **quita el enlace** y devuelve el monto que el usuario habia tecleado.
+- **Picker**: reusa Movimientos en modo enlazar (`g0x859`): banner "Enlazar el registro inicial de {deuda}" (+ variante sin nombre si la deuda aun no tiene nombre) y cuerpo "Elige el movimiento que ya registraste: sera el registro inicial de esta deuda, por su monto, sin crear un movimiento nuevo."; sin FAB; filtra por tipo desembolso de la direccion, misma moneda, fecha >= dia de inicio y sin enlace previo; empty state propio ("No hay movimientos que puedas enlazar todavia"). **El banner es copy nuevo sobre el componente existente: no tiene frame propio** (misma geometria que `g0x859`).
+- **Coherencia**: si con enlace se cambia direccion o moneda → se quita el enlace; si se cambia la fecha de inicio a un dia **posterior** al del movimiento → se quita; si queda igual o anterior, se conserva.
 
 ## Sheet "registro inicial" post-crear (`EXQfv`)
 

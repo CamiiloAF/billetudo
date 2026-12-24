@@ -119241,6 +119241,42 @@
               ]
             },
             {
+              "type": "frame",
+              "id": "WxnaW",
+              "name": "Link Existing Row",
+              "width": "fill_container",
+              "fill": "#00000000",
+              "gap": 6,
+              "padding": [
+                14,
+                12
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "QVRtk",
+                  "name": "Link Icon",
+                  "width": 16,
+                  "height": 16,
+                  "icon": "link-2",
+                  "library": "lucide",
+                  "fill": "$primary-on-soft-strong"
+                },
+                {
+                  "type": "text",
+                  "id": "dn0NA",
+                  "name": "Link Label",
+                  "fill": "$primary-on-soft-strong",
+                  "content": "¿Ya lo registraste? Enlaza un movimiento",
+                  "fontFamily": "$font-body",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
               "id": "Agdqx",
               "type": "ref",
               "ref": "wOlOA",
@@ -133228,6 +133264,42 @@
               ]
             },
             {
+              "type": "frame",
+              "id": "N0aEtt",
+              "name": "Link Existing Row",
+              "width": "fill_container",
+              "fill": "#00000000",
+              "gap": 6,
+              "padding": [
+                14,
+                12
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "KpEb0",
+                  "name": "Link Icon",
+                  "width": 16,
+                  "height": 16,
+                  "icon": "link-2",
+                  "library": "lucide",
+                  "fill": "$primary-on-soft-strong"
+                },
+                {
+                  "type": "text",
+                  "id": "TF3r0",
+                  "name": "Link Label",
+                  "fill": "$primary-on-soft-strong",
+                  "content": "¿Ya lo registraste? Enlaza un movimiento",
+                  "fontFamily": "$font-body",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
               "id": "pp47G",
               "type": "ref",
               "ref": "wOlOA",
@@ -133920,6 +133992,42 @@
               ]
             },
             {
+              "type": "frame",
+              "id": "uGLg7",
+              "name": "Link Existing Row",
+              "width": "fill_container",
+              "fill": "#00000000",
+              "gap": 6,
+              "padding": [
+                14,
+                12
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "vdFyI",
+                  "name": "Link Icon",
+                  "width": 16,
+                  "height": 16,
+                  "icon": "link-2",
+                  "library": "lucide",
+                  "fill": "$primary-on-soft-strong"
+                },
+                {
+                  "type": "text",
+                  "id": "W14JHq",
+                  "name": "Link Label",
+                  "fill": "$primary-on-soft-strong",
+                  "content": "¿Ya lo registraste? Enlaza un movimiento",
+                  "fontFamily": "$font-body",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
               "id": "cBOhX",
               "type": "ref",
               "ref": "wOlOA",
@@ -134508,6 +134616,42 @@
                       "fill": "$primary-on-soft-strong"
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "JP0J3",
+              "name": "Link Existing Row",
+              "width": "fill_container",
+              "fill": "#00000000",
+              "gap": 6,
+              "padding": [
+                14,
+                12
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "agOoC",
+                  "name": "Link Icon",
+                  "width": 16,
+                  "height": 16,
+                  "icon": "link-2",
+                  "library": "lucide",
+                  "fill": "$primary-on-soft-strong"
+                },
+                {
+                  "type": "text",
+                  "id": "n6vOJ8",
+                  "name": "Link Label",
+                  "fill": "$primary-on-soft-strong",
+                  "content": "¿Ya lo registraste? Enlaza un movimiento",
+                  "fontFamily": "$font-body",
+                  "fontSize": 14,
+                  "fontWeight": "600"
                 }
               ]
             },
@@ -310648,6 +310792,2802 @@
                   "fontWeight": "700"
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "T0kMm",
+      "x": 16433,
+      "y": 37128,
+      "name": "Deudas · Form crear — Registro enlazado (Claro)",
+      "clip": true,
+      "width": 390,
+      "height": 972,
+      "fill": "$background",
+      "cornerRadius": 40,
+      "layout": "vertical",
+      "children": [
+        {
+          "id": "kGn8q",
+          "type": "ref",
+          "ref": "vYZJT",
+          "name": "Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "id": "VQrR3",
+          "type": "ref",
+          "ref": "Dtm0X",
+          "name": "Page Header",
+          "width": "fill_container",
+          "descendants": {
+            "oilB0": {
+              "icon": "x"
+            },
+            "QnxB2": {
+              "content": "Nueva deuda"
+            },
+            "HCkvh": {
+              "enabled": true,
+              "fill": [],
+              "name": "Action Spacer"
+            },
+            "jQ1B5": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "kdDxe",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "fill": "#00000000",
+          "layout": "vertical",
+          "gap": 10,
+          "padding": [
+            4,
+            20,
+            12,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "Hdq0q",
+              "name": "Field Dirección",
+              "width": "fill_container",
+              "fill": "#00000000",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "p566s",
+                  "name": "Label",
+                  "fill": "$text-secondary",
+                  "content": "¿Debes o te deben?",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "id": "FGxW0",
+                  "type": "ref",
+                  "ref": "qCUup",
+                  "name": "Direction Toggle",
+                  "width": "fill_container"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "GLeIO",
+              "name": "Amount Hero",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 20,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": [
+                12,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "naNE8",
+                  "name": "Label",
+                  "fill": "$text-secondary",
+                  "content": "Saldo de apertura",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "pwNs9",
+                  "name": "Amount Row",
+                  "fill": "#00000000",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "jm7up",
+                      "name": "Amount",
+                      "fill": "$text-primary",
+                      "content": "$12.500.000",
+                      "fontFamily": "$font-body",
+                      "fontSize": 38,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "r6k38",
+                  "name": "Currency Pill",
+                  "fill": "$primary-soft",
+                  "cornerRadius": 12,
+                  "gap": 5,
+                  "padding": [
+                    7,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "b6rXJj",
+                      "name": "Code",
+                      "fill": "$primary-on-soft-strong",
+                      "content": "COP · Peso colombiano",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "J3kpGS",
+              "name": "Linked Movement Band",
+              "width": "fill_container",
+              "fill": "$primary-soft",
+              "cornerRadius": 16,
+              "gap": 10,
+              "padding": [
+                12,
+                14
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "Qq2nk",
+                  "name": "Link Icon",
+                  "width": 18,
+                  "height": 18,
+                  "icon": "link-2",
+                  "library": "lucide",
+                  "fill": "$primary-on-soft"
+                },
+                {
+                  "type": "frame",
+                  "id": "H1OgX",
+                  "name": "Mid",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "d7ETZ",
+                      "name": "Title",
+                      "fill": "$primary-on-soft-strong",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Préstamo Bancolombia",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Y3mtlW",
+                      "name": "Subtitle",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "12 nov 2026 · Ingreso",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "K3nfUg",
+                  "name": "Linked Movement Actions",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ZtSve",
+                      "name": "Change Action",
+                      "height": 44,
+                      "padding": [
+                        0,
+                        4
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "HvQZz",
+                          "name": "Change Label",
+                          "fill": "$primary-on-soft-strong",
+                          "content": "Cambiar",
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "W1sV7n",
+                      "name": "Remove Action",
+                      "width": 44,
+                      "height": 44,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "gZRGW",
+                          "name": "Remove Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "$primary-on-soft-strong"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "Isc6s",
+              "type": "ref",
+              "ref": "wOlOA",
+              "name": "Field Nombre",
+              "width": "fill_container",
+              "descendants": {
+                "nunlr": {
+                  "content": "Nombre de la deuda"
+                },
+                "exCV5": {
+                  "enabled": false
+                },
+                "YDCPS": {
+                  "content": "Crédito vehicular",
+                  "fill": "$text-primary"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "SD9TY",
+              "name": "Card Opcionales",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 16,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "padding": [
+                2,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "GRVmT",
+                  "name": "Row Contraparte",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "#00000000",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "pTyEJ",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "building-2",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "DDlY5",
+                      "name": "Label",
+                      "fill": "$text-secondary",
+                      "content": "Le debo a",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "T5k92t",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Banco de Bogotá",
+                      "textAlign": "right",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "bt69y",
+                      "name": "Chevron",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "wZwEH",
+                  "name": "Divider",
+                  "fill": "$border",
+                  "width": "fill_container",
+                  "height": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "K5rQYZ",
+                  "name": "Row Fecha",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "#00000000",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "qB3mW",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "calendar",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "aizlO",
+                      "name": "Label",
+                      "fill": "$text-secondary",
+                      "content": "Fecha",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "qgT5C",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Hoy",
+                      "textAlign": "right",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "URc9i",
+                      "x": 288,
+                      "y": 10,
+                      "name": "Clear Date",
+                      "enabled": false,
+                      "width": 30,
+                      "height": 30,
+                      "fill": "$muted",
+                      "cornerRadius": 15,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "uzdQT",
+                          "name": "X",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "$text-secondary"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "pcTmv",
+                  "name": "Divider",
+                  "fill": "$border",
+                  "width": "fill_container",
+                  "height": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "YaJXW",
+                  "name": "Row Vencimiento",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "#00000000",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "vaHNl",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "calendar",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dpoY5",
+                      "name": "Label",
+                      "fill": "$text-secondary",
+                      "content": "Fecha de vencimiento",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "hDC4a",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "15 dic 2026",
+                      "textAlign": "right",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Nv0hm",
+                      "name": "Clear Date",
+                      "width": 30,
+                      "height": 30,
+                      "fill": "$muted",
+                      "cornerRadius": 15,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Dc2K9",
+                          "name": "X",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "$text-secondary"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "vHW5a",
+              "name": "Card Interés",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 16,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": [
+                10,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "UMyXN",
+                  "name": "Head",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "twC5M",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "percent",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dD0yd",
+                      "name": "Title",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Interés anual (opcional)",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "pJZNE",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "content": "18,5 %",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "id": "sXQCG",
+                  "type": "ref",
+                  "ref": "hFu41",
+                  "name": "Accrual Segmented",
+                  "width": "fill_container",
+                  "descendants": {
+                    "SG0QJ": {
+                      "content": "Manual"
+                    },
+                    "aX4gd": {
+                      "content": "Automático"
+                    },
+                    "mLbGa": {
+                      "type": "frame",
+                      "id": "dty9I",
+                      "layoutPosition": "absolute",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Spacer",
+                      "enabled": false,
+                      "width": 0,
+                      "height": 0
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "XflNq",
+                  "name": "Hint",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Manual: tú pones la cifra del banco. Automático estima el crecimiento diario (estimado).",
+                  "lineHeight": 1.4,
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "XWIBr",
+          "name": "Bottom Bar",
+          "width": "fill_container",
+          "fill": "$surface",
+          "stroke": "$border",
+          "strokeWidth": {
+            "top": 1
+          },
+          "strokeLinejoin": "round",
+          "layout": "vertical",
+          "padding": [
+            12,
+            20,
+            20,
+            20
+          ],
+          "children": [
+            {
+              "id": "B32qv",
+              "type": "ref",
+              "ref": "j7Zvt",
+              "name": "Crear",
+              "width": "fill_container",
+              "fill": "$primary",
+              "descendants": {
+                "PKzAO": {
+                  "enabled": true,
+                  "icon": "check"
+                },
+                "JHbmq": {
+                  "content": "Crear deuda",
+                  "fill": "$on-primary"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "q595B",
+      "x": 20000,
+      "y": 37128,
+      "name": "TMP B depth",
+      "width": 350,
+      "fill": "#FFFFFF",
+      "layout": "vertical",
+      "gap": 8,
+      "padding": 12,
+      "children": [
+        {
+          "type": "text",
+          "id": "BADfI",
+          "name": "T1",
+          "fill": "$text-primary",
+          "content": "hello B",
+          "fontFamily": "$font-body",
+          "fontSize": 14,
+          "fontWeight": "600"
+        },
+        {
+          "type": "frame",
+          "id": "Tv6sQ",
+          "name": "Inner",
+          "width": "fill_container",
+          "fill": "$surface",
+          "cornerRadius": 16,
+          "stroke": "$border",
+          "strokeWidth": 1,
+          "padding": 12,
+          "children": [
+            {
+              "type": "text",
+              "id": "CHBxb",
+              "name": "T2",
+              "fill": "$text-primary",
+              "content": "inner text",
+              "fontFamily": "$font-body",
+              "fontSize": 14,
+              "fontWeight": "600"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "SuCCT",
+      "x": 20390,
+      "y": 37128,
+      "name": "TMP C seq",
+      "width": 350,
+      "fill": "#FFFFFF",
+      "layout": "vertical",
+      "gap": 8,
+      "padding": 12,
+      "children": [
+        {
+          "type": "text",
+          "id": "v5zr1",
+          "name": "T1",
+          "fill": "$text-primary",
+          "content": "hello C",
+          "fontFamily": "$font-body",
+          "fontSize": 14,
+          "fontWeight": "600"
+        },
+        {
+          "type": "frame",
+          "id": "HwqS7",
+          "name": "Inner",
+          "width": "fill_container",
+          "fill": "$surface",
+          "cornerRadius": 16,
+          "stroke": "$border",
+          "strokeWidth": 1,
+          "padding": 12,
+          "children": [
+            {
+              "type": "text",
+              "id": "AlAFQ",
+              "name": "T2",
+              "fill": "$text-primary",
+              "content": "inner text C",
+              "fontFamily": "$font-body",
+              "fontSize": 14,
+              "fontWeight": "600"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "CVEAx",
+      "x": 16883,
+      "y": 37128,
+      "name": "Deudas · Form crear — Registro enlazado · Me deben (Claro)",
+      "clip": true,
+      "width": 390,
+      "height": 972,
+      "fill": "$background",
+      "cornerRadius": 40,
+      "layout": "vertical",
+      "children": [
+        {
+          "id": "Xj0Ak",
+          "type": "ref",
+          "ref": "vYZJT",
+          "name": "Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "id": "e5UG9",
+          "type": "ref",
+          "ref": "Dtm0X",
+          "name": "Page Header",
+          "width": "fill_container",
+          "descendants": {
+            "oilB0": {
+              "icon": "x"
+            },
+            "QnxB2": {
+              "content": "Nueva deuda"
+            },
+            "HCkvh": {
+              "enabled": true,
+              "fill": [],
+              "name": "Action Spacer"
+            },
+            "jQ1B5": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "da9Qq",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "fill": "#00000000",
+          "layout": "vertical",
+          "gap": 10,
+          "padding": [
+            4,
+            20,
+            12,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "HhfDm",
+              "name": "Field Dirección",
+              "width": "fill_container",
+              "fill": "#00000000",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ZBzqh",
+                  "name": "Label",
+                  "fill": "$text-secondary",
+                  "content": "¿Debes o te deben?",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "id": "CTO6W",
+                  "type": "ref",
+                  "ref": "qCUup",
+                  "name": "Direction Toggle",
+                  "width": "fill_container",
+                  "descendants": {
+                    "m7UVs": {
+                      "fill": "#00000000"
+                    },
+                    "P3oDM": {
+                      "fill": "$text-secondary"
+                    },
+                    "gjr0L": {
+                      "fill": "$text-secondary"
+                    },
+                    "l5q1b": {
+                      "fill": "$surface"
+                    },
+                    "vCuRV": {
+                      "fill": "$text-primary"
+                    },
+                    "Ll1j5": {
+                      "fill": "$text-primary"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "RM5vy",
+              "name": "Amount Hero",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 20,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": [
+                12,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ouj21",
+                  "name": "Label",
+                  "fill": "$text-secondary",
+                  "content": "Saldo de apertura",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "hQLdS",
+                  "name": "Amount Row",
+                  "fill": "#00000000",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "AKMCJ",
+                      "name": "Amount",
+                      "fill": "$text-primary",
+                      "content": "$12.500.000",
+                      "fontFamily": "$font-body",
+                      "fontSize": 38,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "nkvJq",
+                  "name": "Currency Pill",
+                  "fill": "$primary-soft",
+                  "cornerRadius": 12,
+                  "gap": 5,
+                  "padding": [
+                    7,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "fR00T",
+                      "name": "Code",
+                      "fill": "$primary-on-soft-strong",
+                      "content": "COP · Peso colombiano",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "KdJ4H",
+              "name": "Linked Movement Band",
+              "width": "fill_container",
+              "fill": "$primary-soft",
+              "cornerRadius": 16,
+              "gap": 10,
+              "padding": [
+                12,
+                14
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "n7MahT",
+                  "name": "Link Icon",
+                  "width": 18,
+                  "height": 18,
+                  "icon": "link-2",
+                  "library": "lucide",
+                  "fill": "$primary-on-soft"
+                },
+                {
+                  "type": "frame",
+                  "id": "Y3278",
+                  "name": "Mid",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "J8wbX5",
+                      "name": "Title",
+                      "fill": "$primary-on-soft-strong",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Préstamo Bancolombia",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "c687X",
+                      "name": "Subtitle",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "12 nov 2026 · Gasto",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "wiYpH",
+                  "name": "Linked Movement Actions",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "o4B4rK",
+                      "name": "Change Action",
+                      "height": 44,
+                      "padding": [
+                        0,
+                        4
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "xwTgQ",
+                          "name": "Change Label",
+                          "fill": "$primary-on-soft-strong",
+                          "content": "Cambiar",
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KV6OI",
+                      "name": "Remove Action",
+                      "width": 44,
+                      "height": 44,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Q89j4",
+                          "name": "Remove Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "$primary-on-soft-strong"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "J6ksck",
+              "type": "ref",
+              "ref": "wOlOA",
+              "name": "Field Nombre",
+              "width": "fill_container",
+              "descendants": {
+                "nunlr": {
+                  "content": "Nombre de la deuda"
+                },
+                "exCV5": {
+                  "enabled": false
+                },
+                "YDCPS": {
+                  "content": "Crédito vehicular",
+                  "fill": "$text-primary"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "jq36J",
+              "name": "Card Opcionales",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 16,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "padding": [
+                2,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "V8QzCd",
+                  "name": "Row Contraparte",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "#00000000",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "wvjQT",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "building-2",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "MDaNr",
+                      "name": "Label",
+                      "fill": "$text-secondary",
+                      "content": "Me debe",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "bs7mL",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Banco de Bogotá",
+                      "textAlign": "right",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "u0vtH",
+                      "name": "Chevron",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "jMWTL",
+                  "name": "Divider",
+                  "fill": "$border",
+                  "width": "fill_container",
+                  "height": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "E5Ezty",
+                  "name": "Row Fecha",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "#00000000",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "GxXXt",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "calendar",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "PDyCH",
+                      "name": "Label",
+                      "fill": "$text-secondary",
+                      "content": "Fecha",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "yG2Bq",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Hoy",
+                      "textAlign": "right",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "TpW1z",
+                      "x": 288,
+                      "y": 10,
+                      "name": "Clear Date",
+                      "enabled": false,
+                      "width": 30,
+                      "height": 30,
+                      "fill": "$muted",
+                      "cornerRadius": 15,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "eU2FZ",
+                          "name": "X",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "$text-secondary"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "WPqW6",
+                  "name": "Divider",
+                  "fill": "$border",
+                  "width": "fill_container",
+                  "height": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "Botci",
+                  "name": "Row Vencimiento",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "#00000000",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "G5WDGj",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "calendar",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "J3nuH",
+                      "name": "Label",
+                      "fill": "$text-secondary",
+                      "content": "Fecha de vencimiento",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "uCvlr",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "15 dic 2026",
+                      "textAlign": "right",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Z79D2",
+                      "name": "Clear Date",
+                      "width": 30,
+                      "height": 30,
+                      "fill": "$muted",
+                      "cornerRadius": 15,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "PZ1xR",
+                          "name": "X",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "$text-secondary"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "cj2hT",
+              "name": "Card Interés",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 16,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": [
+                10,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "idkJQ",
+                  "name": "Head",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "tOkHU",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "percent",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Pl1zx",
+                      "name": "Title",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Interés anual (opcional)",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ph1Vd",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "content": "18,5 %",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "id": "MrNPJ",
+                  "type": "ref",
+                  "ref": "hFu41",
+                  "name": "Accrual Segmented",
+                  "width": "fill_container",
+                  "descendants": {
+                    "SG0QJ": {
+                      "content": "Manual"
+                    },
+                    "aX4gd": {
+                      "content": "Automático"
+                    },
+                    "mLbGa": {
+                      "type": "frame",
+                      "id": "zKdpb",
+                      "layoutPosition": "absolute",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Spacer",
+                      "enabled": false,
+                      "width": 0,
+                      "height": 0
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "X22ktY",
+                  "name": "Hint",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Manual: tú pones la cifra del banco. Automático estima el crecimiento diario (estimado).",
+                  "lineHeight": 1.4,
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "qq6Xl",
+          "name": "Bottom Bar",
+          "width": "fill_container",
+          "fill": "$surface",
+          "stroke": "$border",
+          "strokeWidth": {
+            "top": 1
+          },
+          "strokeLinejoin": "round",
+          "layout": "vertical",
+          "padding": [
+            12,
+            20,
+            20,
+            20
+          ],
+          "children": [
+            {
+              "id": "xx2fs",
+              "type": "ref",
+              "ref": "j7Zvt",
+              "name": "Crear",
+              "width": "fill_container",
+              "fill": "$primary",
+              "descendants": {
+                "PKzAO": {
+                  "enabled": true,
+                  "icon": "check"
+                },
+                "JHbmq": {
+                  "content": "Crear deuda",
+                  "fill": "$on-primary"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "KCPdV",
+      "x": 21023,
+      "y": 37128,
+      "name": "Deudas · Form crear — Registro enlazado (Oscuro)",
+      "theme": {
+        "mode": "dark"
+      },
+      "clip": true,
+      "width": 390,
+      "height": 972,
+      "fill": "$background",
+      "cornerRadius": 40,
+      "layout": "vertical",
+      "children": [
+        {
+          "id": "m7947",
+          "type": "ref",
+          "ref": "vYZJT",
+          "name": "Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "id": "OcNwm",
+          "type": "ref",
+          "ref": "Dtm0X",
+          "name": "Page Header",
+          "width": "fill_container",
+          "descendants": {
+            "oilB0": {
+              "icon": "x"
+            },
+            "QnxB2": {
+              "content": "Nueva deuda"
+            },
+            "HCkvh": {
+              "enabled": true,
+              "fill": [],
+              "name": "Action Spacer"
+            },
+            "jQ1B5": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "JKGQa",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "fill": "#00000000",
+          "layout": "vertical",
+          "gap": 10,
+          "padding": [
+            4,
+            20,
+            12,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "A8AFy2",
+              "name": "Field Dirección",
+              "width": "fill_container",
+              "fill": "#00000000",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "BFuoF",
+                  "name": "Label",
+                  "fill": "$text-secondary",
+                  "content": "¿Debes o te deben?",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "id": "U7xyN9",
+                  "type": "ref",
+                  "ref": "qCUup",
+                  "name": "Direction Toggle",
+                  "width": "fill_container"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "O8hXLp",
+              "name": "Amount Hero",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 20,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": [
+                12,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "My6dq",
+                  "name": "Label",
+                  "fill": "$text-secondary",
+                  "content": "Saldo de apertura",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "hpxMl",
+                  "name": "Amount Row",
+                  "fill": "#00000000",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "uPQz0",
+                      "name": "Amount",
+                      "fill": "$text-primary",
+                      "content": "$12.500.000",
+                      "fontFamily": "$font-body",
+                      "fontSize": 38,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "KrRye",
+                  "name": "Currency Pill",
+                  "fill": "$primary-soft",
+                  "cornerRadius": 12,
+                  "gap": 5,
+                  "padding": [
+                    7,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "HdMXj",
+                      "name": "Code",
+                      "fill": "$primary-on-soft-strong",
+                      "content": "COP · Peso colombiano",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "OyuWf",
+              "name": "Linked Movement Band",
+              "width": "fill_container",
+              "fill": "$primary-soft",
+              "cornerRadius": 16,
+              "gap": 10,
+              "padding": [
+                12,
+                14
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "iQvGy",
+                  "name": "Link Icon",
+                  "width": 18,
+                  "height": 18,
+                  "icon": "link-2",
+                  "library": "lucide",
+                  "fill": "$primary-on-soft"
+                },
+                {
+                  "type": "frame",
+                  "id": "L63znU",
+                  "name": "Mid",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "q04QGt",
+                      "name": "Title",
+                      "fill": "$primary-on-soft-strong",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Préstamo Bancolombia",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "g7L4uc",
+                      "name": "Subtitle",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "12 nov 2026 · Ingreso",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "D81Q0",
+                  "name": "Linked Movement Actions",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "z1PBrl",
+                      "name": "Change Action",
+                      "height": 44,
+                      "padding": [
+                        0,
+                        4
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "TH4zC",
+                          "name": "Change Label",
+                          "fill": "$primary-on-soft-strong",
+                          "content": "Cambiar",
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "mHVbY",
+                      "name": "Remove Action",
+                      "width": 44,
+                      "height": 44,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "TUmIN",
+                          "name": "Remove Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "$primary-on-soft-strong"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "qSGZ4",
+              "type": "ref",
+              "ref": "wOlOA",
+              "name": "Field Nombre",
+              "width": "fill_container",
+              "descendants": {
+                "nunlr": {
+                  "content": "Nombre de la deuda"
+                },
+                "exCV5": {
+                  "enabled": false
+                },
+                "YDCPS": {
+                  "content": "Crédito vehicular",
+                  "fill": "$text-primary"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "gayNz",
+              "name": "Card Opcionales",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 16,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "padding": [
+                2,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "jtB4A",
+                  "name": "Row Contraparte",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "#00000000",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "szpGh",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "building-2",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "TGkl7",
+                      "name": "Label",
+                      "fill": "$text-secondary",
+                      "content": "Le debo a",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "HWrfv",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Banco de Bogotá",
+                      "textAlign": "right",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "t2Gbs7",
+                      "name": "Chevron",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "GuKWj",
+                  "name": "Divider",
+                  "fill": "$border",
+                  "width": "fill_container",
+                  "height": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "apBqy",
+                  "name": "Row Fecha",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "#00000000",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "q13TF",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "calendar",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "yM8cL",
+                      "name": "Label",
+                      "fill": "$text-secondary",
+                      "content": "Fecha",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "fC17E",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Hoy",
+                      "textAlign": "right",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "UIqb6",
+                      "x": 288,
+                      "y": 10,
+                      "name": "Clear Date",
+                      "enabled": false,
+                      "width": 30,
+                      "height": 30,
+                      "fill": "$muted",
+                      "cornerRadius": 15,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "ZMx3s",
+                          "name": "X",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "$text-secondary"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "ehUB0",
+                  "name": "Divider",
+                  "fill": "$border",
+                  "width": "fill_container",
+                  "height": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "WUEHP",
+                  "name": "Row Vencimiento",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "#00000000",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "iCmqY",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "calendar",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "sbn3C",
+                      "name": "Label",
+                      "fill": "$text-secondary",
+                      "content": "Fecha de vencimiento",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "qsJMU",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "15 dic 2026",
+                      "textAlign": "right",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "REHO3",
+                      "name": "Clear Date",
+                      "width": 30,
+                      "height": 30,
+                      "fill": "$muted",
+                      "cornerRadius": 15,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "O0aWy1",
+                          "name": "X",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "$text-secondary"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "BkJvz",
+              "name": "Card Interés",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 16,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": [
+                10,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "r6pYyC",
+                  "name": "Head",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "X8B61T",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "percent",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "K36Bt",
+                      "name": "Title",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Interés anual (opcional)",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "xSzev",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "content": "18,5 %",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "id": "baKSu",
+                  "type": "ref",
+                  "ref": "hFu41",
+                  "name": "Accrual Segmented",
+                  "width": "fill_container",
+                  "descendants": {
+                    "SG0QJ": {
+                      "content": "Manual"
+                    },
+                    "aX4gd": {
+                      "content": "Automático"
+                    },
+                    "mLbGa": {
+                      "type": "frame",
+                      "id": "NRi5A",
+                      "layoutPosition": "absolute",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Spacer",
+                      "enabled": false,
+                      "width": 0,
+                      "height": 0
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "kku2t",
+                  "name": "Hint",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Manual: tú pones la cifra del banco. Automático estima el crecimiento diario (estimado).",
+                  "lineHeight": 1.4,
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "PgnR2",
+          "name": "Bottom Bar",
+          "width": "fill_container",
+          "fill": "$surface",
+          "stroke": "$border",
+          "strokeWidth": {
+            "top": 1
+          },
+          "strokeLinejoin": "round",
+          "layout": "vertical",
+          "padding": [
+            12,
+            20,
+            20,
+            20
+          ],
+          "children": [
+            {
+              "id": "zIInd",
+              "type": "ref",
+              "ref": "j7Zvt",
+              "name": "Crear",
+              "width": "fill_container",
+              "fill": "$primary",
+              "descendants": {
+                "PKzAO": {
+                  "enabled": true,
+                  "icon": "check"
+                },
+                "JHbmq": {
+                  "content": "Crear deuda",
+                  "fill": "$on-primary"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "bkXjU",
+      "x": 21473,
+      "y": 37128,
+      "name": "Deudas · Form crear — Registro enlazado · Me deben (Oscuro)",
+      "theme": {
+        "mode": "dark"
+      },
+      "clip": true,
+      "width": 390,
+      "height": 972,
+      "fill": "$background",
+      "cornerRadius": 40,
+      "layout": "vertical",
+      "children": [
+        {
+          "id": "w8XvNh",
+          "type": "ref",
+          "ref": "vYZJT",
+          "name": "Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "id": "BjE3K",
+          "type": "ref",
+          "ref": "Dtm0X",
+          "name": "Page Header",
+          "width": "fill_container",
+          "descendants": {
+            "oilB0": {
+              "icon": "x"
+            },
+            "QnxB2": {
+              "content": "Nueva deuda"
+            },
+            "HCkvh": {
+              "enabled": true,
+              "fill": [],
+              "name": "Action Spacer"
+            },
+            "jQ1B5": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "b35Fr",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "fill": "#00000000",
+          "layout": "vertical",
+          "gap": 10,
+          "padding": [
+            4,
+            20,
+            12,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "diPrV",
+              "name": "Field Dirección",
+              "width": "fill_container",
+              "fill": "#00000000",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "umSBq",
+                  "name": "Label",
+                  "fill": "$text-secondary",
+                  "content": "¿Debes o te deben?",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "id": "lysZO",
+                  "type": "ref",
+                  "ref": "qCUup",
+                  "name": "Direction Toggle",
+                  "width": "fill_container",
+                  "descendants": {
+                    "m7UVs": {
+                      "fill": "#00000000"
+                    },
+                    "P3oDM": {
+                      "fill": "$text-secondary"
+                    },
+                    "gjr0L": {
+                      "fill": "$text-secondary"
+                    },
+                    "l5q1b": {
+                      "fill": "$surface"
+                    },
+                    "vCuRV": {
+                      "fill": "$text-primary"
+                    },
+                    "Ll1j5": {
+                      "fill": "$text-primary"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "aYM2q",
+              "name": "Amount Hero",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 20,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": [
+                12,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "sXspB",
+                  "name": "Label",
+                  "fill": "$text-secondary",
+                  "content": "Saldo de apertura",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "byMuD",
+                  "name": "Amount Row",
+                  "fill": "#00000000",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "IlqAr",
+                      "name": "Amount",
+                      "fill": "$text-primary",
+                      "content": "$12.500.000",
+                      "fontFamily": "$font-body",
+                      "fontSize": 38,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "U72Rcs",
+                  "name": "Currency Pill",
+                  "fill": "$primary-soft",
+                  "cornerRadius": 12,
+                  "gap": 5,
+                  "padding": [
+                    7,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "b1b2S",
+                      "name": "Code",
+                      "fill": "$primary-on-soft-strong",
+                      "content": "COP · Peso colombiano",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "dgEQY",
+              "name": "Linked Movement Band",
+              "width": "fill_container",
+              "fill": "$primary-soft",
+              "cornerRadius": 16,
+              "gap": 10,
+              "padding": [
+                12,
+                14
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "n2mhX3",
+                  "name": "Link Icon",
+                  "width": 18,
+                  "height": 18,
+                  "icon": "link-2",
+                  "library": "lucide",
+                  "fill": "$primary-on-soft"
+                },
+                {
+                  "type": "frame",
+                  "id": "Qe4WX",
+                  "name": "Mid",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "GAGNy",
+                      "name": "Title",
+                      "fill": "$primary-on-soft-strong",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Préstamo Bancolombia",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "h8qjq",
+                      "name": "Subtitle",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "12 nov 2026 · Gasto",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "b6j6P",
+                  "name": "Linked Movement Actions",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "L7dZcL",
+                      "name": "Change Action",
+                      "height": 44,
+                      "padding": [
+                        0,
+                        4
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "PViQq",
+                          "name": "Change Label",
+                          "fill": "$primary-on-soft-strong",
+                          "content": "Cambiar",
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "I30NmA",
+                      "name": "Remove Action",
+                      "width": 44,
+                      "height": 44,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "ljTcq",
+                          "name": "Remove Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "$primary-on-soft-strong"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "PPfs8",
+              "type": "ref",
+              "ref": "wOlOA",
+              "name": "Field Nombre",
+              "width": "fill_container",
+              "descendants": {
+                "nunlr": {
+                  "content": "Nombre de la deuda"
+                },
+                "exCV5": {
+                  "enabled": false
+                },
+                "YDCPS": {
+                  "content": "Crédito vehicular",
+                  "fill": "$text-primary"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "jl8MG",
+              "name": "Card Opcionales",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 16,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "padding": [
+                2,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "x9MJs",
+                  "name": "Row Contraparte",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "#00000000",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "Aohlx",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "building-2",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "TZPJy",
+                      "name": "Label",
+                      "fill": "$text-secondary",
+                      "content": "Me debe",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "y9W6SU",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Banco de Bogotá",
+                      "textAlign": "right",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "t2DC2",
+                      "name": "Chevron",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "bGrq1",
+                  "name": "Divider",
+                  "fill": "$border",
+                  "width": "fill_container",
+                  "height": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "zNOVl",
+                  "name": "Row Fecha",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "#00000000",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "b9W6KS",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "calendar",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "XRxD4",
+                      "name": "Label",
+                      "fill": "$text-secondary",
+                      "content": "Fecha",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "leRYP",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Hoy",
+                      "textAlign": "right",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JKSBa",
+                      "x": 288,
+                      "y": 10,
+                      "name": "Clear Date",
+                      "enabled": false,
+                      "width": 30,
+                      "height": 30,
+                      "fill": "$muted",
+                      "cornerRadius": 15,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "uVWrg",
+                          "name": "X",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "$text-secondary"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "s6eJUd",
+                  "name": "Divider",
+                  "fill": "$border",
+                  "width": "fill_container",
+                  "height": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "Wvjil",
+                  "name": "Row Vencimiento",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "#00000000",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "hNA3T",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "calendar",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "UzcBQ",
+                      "name": "Label",
+                      "fill": "$text-secondary",
+                      "content": "Fecha de vencimiento",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "X308A",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "15 dic 2026",
+                      "textAlign": "right",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "uSg7V",
+                      "name": "Clear Date",
+                      "width": 30,
+                      "height": 30,
+                      "fill": "$muted",
+                      "cornerRadius": 15,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "qx14q",
+                          "name": "X",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "$text-secondary"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "KLyKU",
+              "name": "Card Interés",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 16,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": [
+                10,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "j559nV",
+                  "name": "Head",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "wTBZX",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "percent",
+                      "library": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "GwG8K",
+                      "name": "Title",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Interés anual (opcional)",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZXW3J",
+                      "name": "Value",
+                      "fill": "$text-primary",
+                      "content": "18,5 %",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "id": "wc5f7",
+                  "type": "ref",
+                  "ref": "hFu41",
+                  "name": "Accrual Segmented",
+                  "width": "fill_container",
+                  "descendants": {
+                    "SG0QJ": {
+                      "content": "Manual"
+                    },
+                    "aX4gd": {
+                      "content": "Automático"
+                    },
+                    "mLbGa": {
+                      "type": "frame",
+                      "id": "QH59r",
+                      "layoutPosition": "absolute",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Spacer",
+                      "enabled": false,
+                      "width": 0,
+                      "height": 0
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "OEU3G",
+                  "name": "Hint",
+                  "fill": "$text-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Manual: tú pones la cifra del banco. Automático estima el crecimiento diario (estimado).",
+                  "lineHeight": 1.4,
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "N8awJ0",
+          "name": "Bottom Bar",
+          "width": "fill_container",
+          "fill": "$surface",
+          "stroke": "$border",
+          "strokeWidth": {
+            "top": 1
+          },
+          "strokeLinejoin": "round",
+          "layout": "vertical",
+          "padding": [
+            12,
+            20,
+            20,
+            20
+          ],
+          "children": [
+            {
+              "id": "Ha77g",
+              "type": "ref",
+              "ref": "j7Zvt",
+              "name": "Crear",
+              "width": "fill_container",
+              "fill": "$primary",
+              "descendants": {
+                "PKzAO": {
+                  "enabled": true,
+                  "icon": "check"
+                },
+                "JHbmq": {
+                  "content": "Crear deuda",
+                  "fill": "$on-primary"
+                }
+              }
             }
           ]
         }

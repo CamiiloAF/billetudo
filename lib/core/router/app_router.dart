@@ -69,10 +69,12 @@ import '../../features/debts/domain/entities/debt.dart';
 import '../../features/debts/presentation/cubit/debt_detail_cubit.dart';
 import '../../features/debts/presentation/cubit/debt_form_cubit.dart';
 import '../../features/debts/presentation/cubit/debt_link_cubit.dart';
+import '../../features/debts/presentation/cubit/debt_opening_link_draft.dart';
 import '../../features/debts/presentation/cubit/debts_list_cubit.dart';
 import '../../features/debts/presentation/pages/debt_detail_page.dart';
 import '../../features/debts/presentation/pages/debt_form_page.dart';
 import '../../features/debts/presentation/pages/debt_link_mode_page.dart';
+import '../../features/debts/presentation/pages/debt_opening_link_mode_page.dart';
 import '../../features/debts/presentation/pages/debts_list_page.dart';
 import '../../features/goals/domain/entities/goal_contribution.dart';
 import '../../features/goals/domain/entities/goal_with_progress.dart';
@@ -209,6 +211,14 @@ abstract final class AppRoutes {
   static const String accountDeleted = '/mas/cuenta-eliminada';
   static const String debts = '/deudas';
   static const String newDebt = '/deudas/nueva';
+
+  /// Movimientos as the picker for a **new** debt's opening record (registro
+  /// inicial), reached from the Crear deuda form's "¿Ya lo registraste?
+  /// Enlaza un movimiento" row. The [DebtOpeningLinkDraft] rides in `extra`;
+  /// the page pops with the chosen `DebtOpeningLinkSelection` (or `null` on
+  /// cancel). Kept under `/deudas` because it is part of that flow, and
+  /// declared before [debts] in the router so `:id` never captures it.
+  static const String debtOpeningLink = '$debts/enlazar-registro';
   static const String scheduledPayments = '/pagos-programados';
   static const String newScheduledPayment = '/pagos-programados/nuevo';
   static const String reports = '/graficas';
@@ -653,6 +663,10 @@ GoRouter createAppRouter({String initialLocation = AppRoutes.home}) {
       _accountsRoute(),
       _categoriesRoute(),
       _pagosProgramadosRoute(),
+      // Declared before `_debtsRoute()` on purpose: `/deudas/:id` would
+      // otherwise capture "enlazar-registro" as a debt id. go_router matches
+      // top-level routes in declaration order.
+      _debtOpeningLinkRoute(),
       _debtsRoute(),
       _debtLinkModeRoute(),
       _goalLinkModeRoute(),
@@ -1915,6 +1929,42 @@ ScheduledPaymentFormCubit _startedDebtInstallmentForm(
   );
   return cubit;
 }
+
+// Movimientos as the picker for a NEW debt's opening record (registro
+// inicial): the existing Movimientos list reused with a
+// `TransactionsLinkMode`, reached from the Crear deuda form's "¿Ya lo
+// registraste?" row (UI-2). It links nothing itself — it pops with a
+// `DebtOpeningLinkSelection` and the form performs the create-with-link. The
+// `DebtOpeningLinkDraft` arrives in `state.extra`.
+//
+// Declared before `_debtsRoute()` in the router's list: `/deudas/:id` would
+// otherwise swallow "enlazar-registro" as a debt id.
+GoRoute _debtOpeningLinkRoute() => GoRoute(
+      path: AppRoutes.debtOpeningLink,
+      parentNavigatorKey: _rootNavigatorKey,
+      // Reaching this route without its draft (a deep link, a restored
+      // location) has nothing coherent to show — there is no debt to name or
+      // filter by — so it falls back to the debts list instead of an empty
+      // picker.
+      redirect: (context, state) =>
+          state.extra is DebtOpeningLinkDraft ? null : AppRoutes.debts,
+      // HU-03/HU-04 of `15-gate-cuenta.md`: without any active account there
+      // are no movements to list, so the same bridge as the link-existing
+      // flows replaces the empty picker.
+      builder: (context, state) {
+        final draft = state.extra! as DebtOpeningLinkDraft;
+        return AccountGatedRoute(
+          surface: AccountGateSurface.linkMovement,
+          builder: (context) => BlocProvider.value(
+            value: _started(
+              getIt<TransactionsListCubit>(),
+              (c) => c.start(),
+            ),
+            child: DebtOpeningLinkModePage(draft: draft),
+          ),
+        );
+      },
+    );
 
 // Movimientos in Deudas link mode (HU-02): the existing Movimientos list reused
 // with a `TransactionsLinkMode` — a banner, no FAB, and row taps
